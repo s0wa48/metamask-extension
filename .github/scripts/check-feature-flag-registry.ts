@@ -68,8 +68,8 @@ const FLAG_ACCESS_PATTERNS: RegExp[] = [
   //               state.RemoteFeatureFlagController?.remoteFeatureFlags?.flagName
   /remoteFeatureFlags\??\.(\w+)/g,
 
-  // remoteFeatureFlags['flagName']  /  remoteFeatureFlags["flagName"]
-  /remoteFeatureFlags\[['"](\w+)['"]\]/g,
+  // remoteFeatureFlags['flagName']  /  remoteFeatureFlags?.['flagName']
+  /remoteFeatureFlags(?:\?\.)?\[['"](\w+)['"]\]/g,
 
   // state.metamask.remoteFeatureFlags.flagName
   /state\.metamask\.remoteFeatureFlags\??\.(\w+)/g,
@@ -80,8 +80,8 @@ const FLAG_ACCESS_PATTERNS: RegExp[] = [
   // getRemoteFeatureFlags(state).flagName  /  getRemoteFeatureFlags(state)?.flagName
   /getRemoteFeatureFlags\([^)]*\)\??\.(\w+)/g,
 
-  // getRemoteFeatureFlags(state)['flagName']
-  /getRemoteFeatureFlags\([^)]*\)\[['"](\w+)['"]\]/g,
+  // getRemoteFeatureFlags(state)['flagName']  /  getRemoteFeatureFlags(state)?.['flagName']
+  /getRemoteFeatureFlags\([^)]*\)(?:\?\.)?\[['"](\w+)['"]\]/g,
 ];
 
 /**
@@ -109,22 +109,21 @@ const DESTRUCTURING_PATTERNS: RegExp[] = [
 ];
 
 /**
- * Regexes that capture bracket-access with a constant (not a string literal).
- * These require a second-pass resolution via {@link KNOWN_FLAG_CONSTANTS}.
- * Capture-group 1 holds the constant expression.
+ * Regexes that capture bracket-access with a non-string-literal key
+ * (constants, enum members, or variables).
+ * These require resolution via {@link KNOWN_FLAG_CONSTANTS}.
+ * Unresolved keys cause the job to fail.
+ * Capture-group 1 holds the identifier / constant expression.
+ *
+ * Handles both `[key]` and optional-chaining `?.[key]` syntax.
  */
 const CONSTANT_BRACKET_PATTERNS: RegExp[] = [
-  // remoteFeatureFlags[SOME_CONSTANT]
-  /remoteFeatureFlags\[([A-Z_]\w*)\]/g,
+  // remoteFeatureFlags[identifier]  /  remoteFeatureFlags?.[identifier]
+  // Catches UPPER_CASE constants, EnumName.Member, and camelCase variables
+  /remoteFeatureFlags(?:\?\.)?\[([A-Za-z_]\w*(?:\.\w+)?)\]/g,
 
-  // remoteFeatureFlags[EnumName.Member]
-  /remoteFeatureFlags\??\[(\w+\.\w+)\]/g,
-
-  // getRemoteFeatureFlags(state)[SOME_CONSTANT]
-  /getRemoteFeatureFlags\([^)]*\)\[([A-Z_]\w*)\]/g,
-
-  // getRemoteFeatureFlags(state)[EnumName.Member]
-  /getRemoteFeatureFlags\([^)]*\)\??\[(\w+\.\w+)\]/g,
+  // getRemoteFeatureFlags(state)[identifier]  /  getRemoteFeatureFlags(state)?.[identifier]
+  /getRemoteFeatureFlags\([^)]*\)(?:\?\.)?\[([A-Za-z_]\w*(?:\.\w+)?)\]/g,
 ];
 
 /**
@@ -236,8 +235,16 @@ async function main(): Promise<void> {
       continue;
     }
 
+    // Per-line scan
     for (const line of addedLines) {
       allReferences.push(...extractFlagReferences(line, filePath));
+    }
+
+    // Second pass: scan joined adjacent line pairs to catch multiline patterns
+    // e.g. remoteFeatureFlags\n  .myFlag split across two lines
+    for (let i = 0; i < addedLines.length - 1; i++) {
+      const joined = `${addedLines[i].trimEnd()} ${addedLines[i + 1].trimStart()}`;
+      allReferences.push(...extractFlagReferences(joined, filePath));
     }
   }
 
@@ -358,7 +365,9 @@ function parseDiff(diff: string): Map<string, string[]> {
 // ============================================================================
 
 /**
- * Extracts feature flag references from a single line of code.
+ * Extracts feature flag references from a single line (or joined line pair).
+ * String literals are stripped before scanning to prevent false positives
+ * from flag names that appear inside quoted text.
  */
 function extractFlagReferences(
   line: string,
@@ -374,6 +383,11 @@ function extractFlagReferences(
   ) {
     return refs;
   }
+
+  // Strip string literal contents so patterns inside quotes are not matched.
+  // Handles single-quoted, double-quoted, and template literal strings.
+  // eslint-disable-next-line no-param-reassign
+  line = stripStringLiterals(line);
 
   // Direct / bracket access patterns (string literal keys)
   for (const pattern of FLAG_ACCESS_PATTERNS) {
@@ -460,6 +474,21 @@ function isLikelyFlagName(name: string): boolean {
     return false;
   }
   return true;
+}
+
+/**
+ * Replaces the contents of string literals with empty placeholders so that
+ * regex scanning does not match flag names inside quoted text.
+ *
+ * Handles single-quoted, double-quoted, and backtick template strings.
+ * Does not handle escaped quotes or multi-line template literals, but
+ * covers the common cases that would produce false positives.
+ */
+function stripStringLiterals(line: string): string {
+  return line
+    .replace(/'[^']*'/g, "''")
+    .replace(/"[^"]*"/g, '""')
+    .replace(/`[^`]*`/g, '``');
 }
 
 // ============================================================================
