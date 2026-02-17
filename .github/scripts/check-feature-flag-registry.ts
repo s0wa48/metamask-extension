@@ -396,13 +396,14 @@ function extractFlagReferences(
       if (resolved) {
         refs.push({ flagName: resolved, filePath });
       } else {
-        // Unknown constant — flag it so the author is aware
-        console.warn(
-          `  Warning: unresolved constant "${constantExpr}" used in bracket access (${filePath})`,
-        );
-        console.warn(
-          `           If this is a feature flag constant, add it to KNOWN_FLAG_CONSTANTS in check-feature-flag-registry.ts`,
-        );
+        // Treat unknown constants as unregistered flags so the job fails.
+        // The constant name is used as-is — this forces the author to either
+        // add the constant to KNOWN_FLAG_CONSTANTS (with its resolved value)
+        // or register the flag directly.
+        refs.push({
+          flagName: `<unresolved constant: ${constantExpr}>`,
+          filePath,
+        });
       }
     }
   }
@@ -658,6 +659,7 @@ async function deletePrComment(): Promise<void> {
 
 /**
  * Finds the bot comment identified by {@link PR_COMMENT_MARKER}.
+ * Paginates through all comments to handle PRs with 100+ comments.
  */
 async function findMarkerComment(
   octokit: ReturnType<typeof getOctokit>,
@@ -665,14 +667,19 @@ async function findMarkerComment(
   repo: string,
   prNumber: number,
 ): Promise<{ id: number } | undefined> {
-  const { data: comments } = await octokit.rest.issues.listComments({
-    owner,
-    repo,
-    issue_number: prNumber,
-    per_page: 100,
-  });
+  const iterator = octokit.paginate.iterator(
+    octokit.rest.issues.listComments,
+    { owner, repo, issue_number: prNumber, per_page: 100 },
+  );
 
-  return comments.find((c) => c.body?.includes(PR_COMMENT_MARKER));
+  for await (const { data: comments } of iterator) {
+    const found = comments.find((c) => c.body?.includes(PR_COMMENT_MARKER));
+    if (found) {
+      return found;
+    }
+  }
+
+  return undefined;
 }
 
 // ============================================================================
