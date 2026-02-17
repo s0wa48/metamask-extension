@@ -384,12 +384,9 @@ function extractFlagReferences(
     return refs;
   }
 
-  // Strip string literal contents so patterns inside quotes are not matched.
-  // Handles single-quoted, double-quoted, and template literal strings.
-  // eslint-disable-next-line no-param-reassign
-  line = stripStringLiterals(line);
-
-  // Direct / bracket access patterns (string literal keys)
+  // Run bracket string-literal patterns on the ORIGINAL line first,
+  // because stripStringLiterals would erase the flag name inside quotes
+  // (e.g. remoteFeatureFlags['flagName'] -> remoteFeatureFlags[''])
   for (const pattern of FLAG_ACCESS_PATTERNS) {
     pattern.lastIndex = 0;
     let match: RegExpExecArray | null;
@@ -399,6 +396,11 @@ function extractFlagReferences(
       }
     }
   }
+
+  // Now strip string literal contents so remaining patterns don't match
+  // flag names that appear inside quoted text (e.g. log messages).
+  // eslint-disable-next-line no-param-reassign
+  line = stripStringLiterals(line);
 
   // Bracket access with constants (resolve via KNOWN_FLAG_CONSTANTS)
   for (const pattern of CONSTANT_BRACKET_PATTERNS) {
