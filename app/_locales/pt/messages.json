@@ -530,6 +530,9 @@
   "alertMessageSignInWrongAccount": {
     "message": "Este site está pedindo que você entre usando a conta incorreta."
   },
+  "alertMessageSuggestedGasFeeHigh": {
+    "message": "Este site sugere uma taxa de rede mais alta do que o necessário. Edite a taxa de rede para pagar menos."
+  },
   "alertMessageTokenTrustSignalMalicious": {
     "message": "Este token foi identificado como mal-intencionado. Interagir com ele pode resultar em perda de fundos."
   },
@@ -595,6 +598,9 @@
   },
   "alertReasonSignIn": {
     "message": "Solicitação de entrada suspeita"
+  },
+  "alertReasonSuggestedGasFeeHigh": {
+    "message": "Taxa de site elevada"
   },
   "alertReasonTokenTrustSignalMalicious": {
     "message": "Token mal-intencionado"
@@ -1610,6 +1616,10 @@
   "connectAnAccountHeader": {
     "message": "Conectar uma conta"
   },
+  "connectHardwareDevice": {
+    "message": "Conectar $1",
+    "description": "$1 is the hardware wallet device name"
+  },
   "connectManually": {
     "message": "Conectar manualmente ao site atual"
   },
@@ -2063,6 +2073,9 @@
   "deepLink_theHomePage": {
     "message": "a página inicial"
   },
+  "deepLink_theNFTsPage": {
+    "message": "a página de NFTs"
+  },
   "deepLink_theNotificationsPage": {
     "message": "a página de notificações"
   },
@@ -2105,6 +2118,10 @@
   "defiReferralCheckboxLabel": {
     "message": "Permita que a MetaMask adicione um código de indicação. Isso é permanente. O site oferece descontos conforme seus próprios termos. A MetaMask ganha uma taxa.",
     "description": "The text for the checkbox label in the DeFi referral confirmation screen"
+  },
+  "defiReferralTitle": {
+    "message": "MetaMask x $1",
+    "description": "The title of the DeFi referral confirmation screen. $1 is the name of the partner"
   },
   "defiTabErrorContent": {
     "message": "Tente acessar novamente mais tarde."
@@ -2988,6 +3005,10 @@
     "message": "Prepare sua carteira para usar a web3",
     "description": "Subtitle text for the balance empty state component explaining the purpose of adding funds"
   },
+  "gmxReferralSubtitle": {
+    "message": "Economize até 10% em negociações com um código de indicação da MetaMask.",
+    "description": "The subtitle of the GMX referral confirmation screen"
+  },
   "goToSite": {
     "message": "Ir ao site"
   },
@@ -3008,6 +3029,12 @@
   },
   "hardwareWalletConnected": {
     "message": "Carteira de hardware conectada"
+  },
+  "hardwareWalletErrorContinueButton": {
+    "message": "Continuar"
+  },
+  "hardwareWalletErrorUnknownErrorTitle": {
+    "message": "Ocorreu algum erro"
   },
   "hardwareWalletLegacyDescription": {
     "message": "(antigo)",
@@ -3484,6 +3511,10 @@
   "leaveMetaMaskDesc": {
     "message": "Você está prestes a visitar um site fora da MetaMask. Confirme o URL antes de continuar."
   },
+  "ledger": {
+    "message": "Ledger",
+    "description": "Hardware device name"
+  },
   "ledgerAccountRestriction": {
     "message": "Você precisa usar sua última conta antes de adicionar uma nova."
   },
@@ -3608,6 +3639,9 @@
   "lockTimeInvalid": {
     "message": "O tempo de bloqueio deve ser um número entre 0 e 10080"
   },
+  "logOut": {
+    "message": "Sair"
+  },
   "loginErrorConnectButton": {
     "message": "Tentar novamente"
   },
@@ -3670,6 +3704,9 @@
     "message": "Certifique-se de que ninguém está olhando",
     "description": "Warning to users to be care while creating and saving their new Secret Recovery Phrase"
   },
+  "manage": {
+    "message": "Gerenciar"
+  },
   "manageDefaultSettings": {
     "message": "Gerenciar configurações de privacidade padrão"
   },
@@ -3727,6 +3764,14 @@
   },
   "memo": {
     "message": "nota"
+  },
+  "merklRewardsToastInProgress": {
+    "message": "Seu bônus em mUSD está sendo processado",
+    "description": "Toast message shown when a Merkl reward claim transaction is being processed"
+  },
+  "merklRewardsToastSuccess": {
+    "message": "Seu bônus em mUSD chegou!",
+    "description": "Toast message shown when a Merkl reward claim transaction is confirmed"
   },
   "message": {
     "message": "Mensagem"
@@ -3877,6 +3922,10 @@
   },
   "multichainAddressViewAll": {
     "message": "Ver tudo"
+  },
+  "multichainProviderAccess": {
+    "message": "Conceder ao provedor Multichain acesso a $1",
+    "description": "The parameter is the name of the requesting origin"
   },
   "multichainQuoteCardRateExplanation": {
     "message": "A melhor taxa que encontramos entre os provedores, já incluindo as taxas do provedor e uma taxa de $1% da MetaMask."
@@ -4268,6 +4317,9 @@
   "noHardwareWalletOrSnapsSupport": {
     "message": "Snaps, e a maioria das carteiras de hardware, não funcionarão com a versão atual do navegador."
   },
+  "noMMFeeSwapping": {
+    "message": "Sem taxa da MetaMask"
+  },
   "noNetworkFee": {
     "message": "Sem taxa de rede"
   },
@@ -4622,6 +4674,10 @@
   "onboardingSrpInputPlaceholder": {
     "message": "Adicione um espaço entre cada palavra e certifique-se de que ninguém esteja olhando."
   },
+  "oneKey": {
+    "message": "OneKey",
+    "description": "Hardware device name"
+  },
   "only": {
     "message": "apenas"
   },
@@ -4929,6 +4985,10 @@
     "message": "Permita que $1 armazene, atualize e recupere dados de forma segura com criptografia. Outros Snaps não podem acessar essas informações.",
     "description": "An extended description for the `snap_manageState` permission. $1 is the snap name."
   },
+  "permission_multichainProvider": {
+    "message": "Acessar o provedor Multichain.",
+    "description": "The description for the `endowment:multichain-provider` permission"
+  },
   "permission_multichainProviderDescription": {
     "message": "Permita que $1 se comunique diretamente com a MetaMask, para que possa ler dados da blockchain e sugerir mensagens e transações.",
     "description": "An extended description for the `endowment:multichain-provider` permission. $1 is the snap name."
@@ -5083,6 +5143,13 @@
   "perpsAutoClose": {
     "message": "Encerramento automático"
   },
+  "perpsAvailable": {
+    "message": "disponível",
+    "description": "is the available balance amount"
+  },
+  "perpsClose": {
+    "message": "Fechar"
+  },
   "perpsCloseAll": {
     "message": "Encerrar tudo"
   },
@@ -5092,11 +5159,20 @@
   "perpsContactSupport": {
     "message": "Falar com o suporte"
   },
+  "perpsDateToday": {
+    "message": "Hoje"
+  },
+  "perpsDateYesterday": {
+    "message": "Ontem"
+  },
   "perpsDepositActivityTitle": {
     "message": "Perps creditados"
   },
   "perpsDepositTitle": {
     "message": "Conta de perpétuos financiados"
+  },
+  "perpsDeposits": {
+    "message": "Depósitos"
   },
   "perpsDetails": {
     "message": "Detalhes"
@@ -5119,6 +5195,9 @@
   "perpsExploreStocksAndCommodities": {
     "message": "Explorar ações e commodities"
   },
+  "perpsFees": {
+    "message": "Taxas"
+  },
   "perpsFilterAll": {
     "message": "Tudo"
   },
@@ -5130,6 +5209,9 @@
   },
   "perpsFilterStocks": {
     "message": "Ações"
+  },
+  "perpsFunding": {
+    "message": "Captação"
   },
   "perpsFundingPayments": {
     "message": "Pagamentos de funding"
@@ -5145,6 +5227,9 @@
   },
   "perpsLearnMore": {
     "message": "Saiba mais."
+  },
+  "perpsLeverage": {
+    "message": "Alavancagem"
   },
   "perpsLimit": {
     "message": "Limite"
@@ -5170,6 +5255,9 @@
   },
   "perpsMarkets": {
     "message": "Mercados"
+  },
+  "perpsModify": {
+    "message": "Modificar"
   },
   "perpsMore": {
     "message": "Mais"
@@ -5228,11 +5316,32 @@
   "perpsStats": {
     "message": "Estatísticas"
   },
+  "perpsStatusCanceled": {
+    "message": "Cancelada"
+  },
+  "perpsStatusCompleted": {
+    "message": "Concluído"
+  },
+  "perpsStatusFilled": {
+    "message": "Executada"
+  },
+  "perpsStatusOpen": {
+    "message": "Abrir"
+  },
+  "perpsStatusQueued": {
+    "message": "Na fila"
+  },
+  "perpsStatusRejected": {
+    "message": "Rejeitado"
+  },
   "perpsTotalBalance": {
     "message": "Saldo total"
   },
   "perpsTradePerps": {
     "message": "Negocie perps"
+  },
+  "perpsTrades": {
+    "message": "Negociações"
   },
   "perpsUnrealizedPnl": {
     "message": "P&L não realizados"
@@ -5511,6 +5620,10 @@
   },
   "pushPlatformNotificationsSwapCompletedTitle": {
     "message": "Swap concluído"
+  },
+  "qr": {
+    "message": "QR",
+    "description": "Hardware device name"
   },
   "queued": {
     "message": "Na fila"
@@ -8440,6 +8553,9 @@
   },
   "unapproved": {
     "message": "Não aprovado"
+  },
+  "unavailable": {
+    "message": "Indisponível"
   },
   "unexpectedBehavior": {
     "message": "Esse comportamento é inesperado e deve ser relatado como um bug, mesmo que suas contas sejam restauradas."

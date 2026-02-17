@@ -530,6 +530,9 @@
   "alertMessageSignInWrongAccount": {
     "message": "이 사이트에서 잘못된 계정으로 로그인하라고 요청합니다."
   },
+  "alertMessageSuggestedGasFeeHigh": {
+    "message": "이 사이트에서 필요 이상의 높은 네트워크 수수료를 제안하고 있습니다. 네트워크 수수료를 수정하여 비용을 절약하세요."
+  },
   "alertMessageTokenTrustSignalMalicious": {
     "message": "이 토큰은 악성으로 식별되었습니다. 이 토큰과 상호작용하면 자금 손실이 발생할 수 있습니다."
   },
@@ -595,6 +598,9 @@
   },
   "alertReasonSignIn": {
     "message": "의심스러운 로그인 요청"
+  },
+  "alertReasonSuggestedGasFeeHigh": {
+    "message": "높은 사이트 수수료"
   },
   "alertReasonTokenTrustSignalMalicious": {
     "message": "악성 토큰"
@@ -1610,6 +1616,10 @@
   "connectAnAccountHeader": {
     "message": "계정 연결"
   },
+  "connectHardwareDevice": {
+    "message": "$1 연결",
+    "description": "$1 is the hardware wallet device name"
+  },
   "connectManually": {
     "message": "현재 사이트에 직접 연결"
   },
@@ -2063,6 +2073,9 @@
   "deepLink_theHomePage": {
     "message": "홈 페이지"
   },
+  "deepLink_theNFTsPage": {
+    "message": "NFT 페이지"
+  },
   "deepLink_theNotificationsPage": {
     "message": "알림 페이지"
   },
@@ -2105,6 +2118,10 @@
   "defiReferralCheckboxLabel": {
     "message": "MetaMask가 추천인 코드를 추가하도록 허용하세요. 추가하면 변경할 수 없습니다. 사이트는 약관에 따라 할인을 제공합니다. MetaMask는 수수료를 받습니다.",
     "description": "The text for the checkbox label in the DeFi referral confirmation screen"
+  },
+  "defiReferralTitle": {
+    "message": "MetaMask x $1",
+    "description": "The title of the DeFi referral confirmation screen. $1 is the name of the partner"
   },
   "defiTabErrorContent": {
     "message": "나중에 다시 방문해 주세요."
@@ -2988,6 +3005,10 @@
     "message": "Web3를 사용할 수 있도록 지갑을 준비해 주세요",
     "description": "Subtitle text for the balance empty state component explaining the purpose of adding funds"
   },
+  "gmxReferralSubtitle": {
+    "message": "MetaMask 추천인 코드로 거래 시 최대 10% 절약하세요.",
+    "description": "The subtitle of the GMX referral confirmation screen"
+  },
   "goToSite": {
     "message": "사이트로 이동"
   },
@@ -3008,6 +3029,12 @@
   },
   "hardwareWalletConnected": {
     "message": "하드웨어 지갑 연결됨"
+  },
+  "hardwareWalletErrorContinueButton": {
+    "message": "계속"
+  },
+  "hardwareWalletErrorUnknownErrorTitle": {
+    "message": "문제가 발생했습니다"
   },
   "hardwareWalletLegacyDescription": {
     "message": "(레거시)",
@@ -3484,6 +3511,10 @@
   "leaveMetaMaskDesc": {
     "message": "MetaMask 외부의 사이트를 방문하려고 합니다. 계속하기 전에 URL을 다시 한번 확인하세요."
   },
+  "ledger": {
+    "message": "Ledger",
+    "description": "Hardware device name"
+  },
   "ledgerAccountRestriction": {
     "message": "새 계정을 추가하려면 먼저 기존의 최종 계정을 사용해야 합니다."
   },
@@ -3608,6 +3639,9 @@
   "lockTimeInvalid": {
     "message": "잠금 시간은 반드시 0에서 10080 사이여야 합니다"
   },
+  "logOut": {
+    "message": "로그아웃"
+  },
   "loginErrorConnectButton": {
     "message": "다시 시도"
   },
@@ -3670,6 +3704,9 @@
     "message": "다른 사람이 이 화면을 보고 있지는 않은지 확인하세요.",
     "description": "Warning to users to be care while creating and saving their new Secret Recovery Phrase"
   },
+  "manage": {
+    "message": "관리"
+  },
   "manageDefaultSettings": {
     "message": "기본 개인정보 보호 설정 관리"
   },
@@ -3727,6 +3764,14 @@
   },
   "memo": {
     "message": "메모"
+  },
+  "merklRewardsToastInProgress": {
+    "message": "mUSD 보너스를 처리 중입니다",
+    "description": "Toast message shown when a Merkl reward claim transaction is being processed"
+  },
+  "merklRewardsToastSuccess": {
+    "message": "mUSD 보너스가 지급되었습니다!",
+    "description": "Toast message shown when a Merkl reward claim transaction is confirmed"
   },
   "message": {
     "message": "메시지"
@@ -3877,6 +3922,10 @@
   },
   "multichainAddressViewAll": {
     "message": "모두 보기"
+  },
+  "multichainProviderAccess": {
+    "message": "$1에 멀티체인 제공자 액세스 권한 부여",
+    "description": "The parameter is the name of the requesting origin"
   },
   "multichainQuoteCardRateExplanation": {
     "message": "제공업체 수수료와 $1% MetaMask 수수료를 포함하여 제공업체에서 찾은 최적의 환율입니다."
@@ -4268,6 +4317,9 @@
   "noHardwareWalletOrSnapsSupport": {
     "message": "Snap 및 대부분의 하드웨어 지갑은 현재 사용 중인 브라우저 버전에서 작동하지 않습니다."
   },
+  "noMMFeeSwapping": {
+    "message": "MetaMask 수수료 없음"
+  },
   "noNetworkFee": {
     "message": "네트워크 수수료 없음"
   },
@@ -4622,6 +4674,10 @@
   "onboardingSrpInputPlaceholder": {
     "message": "각 단어 사이에 공백을 추가하고, 아무도 화면을 보고 있지 않은지 확인하세요."
   },
+  "oneKey": {
+    "message": "OneKey",
+    "description": "Hardware device name"
+  },
   "only": {
     "message": "전용"
   },
@@ -4929,6 +4985,10 @@
     "message": "$1 스냅이 암호화를 통해 데이터를 안전하게 저장, 업데이트, 검색하도록 허용합니다. 다른 Snap은 이 정보에 액세스할 수 없습니다.",
     "description": "An extended description for the `snap_manageState` permission. $1 is the snap name."
   },
+  "permission_multichainProvider": {
+    "message": "멀티체인 제공자에 액세스합니다.",
+    "description": "The description for the `endowment:multichain-provider` permission"
+  },
   "permission_multichainProviderDescription": {
     "message": "$1 스냅이 MetaMask와 직접 소통하여 블록체인에서 데이터를 읽고 메시지 및 트랜잭션을 제안하도록 허용합니다.",
     "description": "An extended description for the `endowment:multichain-provider` permission. $1 is the snap name."
@@ -5083,6 +5143,13 @@
   "perpsAutoClose": {
     "message": "자동 종료"
   },
+  "perpsAvailable": {
+    "message": "사용 가능",
+    "description": "is the available balance amount"
+  },
+  "perpsClose": {
+    "message": "닫기"
+  },
   "perpsCloseAll": {
     "message": "모두 종료"
   },
@@ -5092,11 +5159,20 @@
   "perpsContactSupport": {
     "message": "지원팀에 문의"
   },
+  "perpsDateToday": {
+    "message": "오늘"
+  },
+  "perpsDateYesterday": {
+    "message": "어제"
+  },
   "perpsDepositActivityTitle": {
     "message": "무기한 선물 입금 완료"
   },
   "perpsDepositTitle": {
     "message": "입금 완료된 무기한 선물 계정"
+  },
+  "perpsDeposits": {
+    "message": "예치"
   },
   "perpsDetails": {
     "message": "세부 정보"
@@ -5119,6 +5195,9 @@
   "perpsExploreStocksAndCommodities": {
     "message": "주식 및 원자재 살펴보기"
   },
+  "perpsFees": {
+    "message": "수수료"
+  },
   "perpsFilterAll": {
     "message": "모두"
   },
@@ -5130,6 +5209,9 @@
   },
   "perpsFilterStocks": {
     "message": "주식"
+  },
+  "perpsFunding": {
+    "message": "펀딩"
   },
   "perpsFundingPayments": {
     "message": "펀딩비"
@@ -5145,6 +5227,9 @@
   },
   "perpsLearnMore": {
     "message": "자세히 알아보세요."
+  },
+  "perpsLeverage": {
+    "message": "레버리지"
   },
   "perpsLimit": {
     "message": "한도"
@@ -5170,6 +5255,9 @@
   },
   "perpsMarkets": {
     "message": "시장"
+  },
+  "perpsModify": {
+    "message": "수정"
   },
   "perpsMore": {
     "message": "더 보기"
@@ -5228,11 +5316,32 @@
   "perpsStats": {
     "message": "통계"
   },
+  "perpsStatusCanceled": {
+    "message": "취소됨"
+  },
+  "perpsStatusCompleted": {
+    "message": "완료"
+  },
+  "perpsStatusFilled": {
+    "message": "체결"
+  },
+  "perpsStatusOpen": {
+    "message": "미체결"
+  },
+  "perpsStatusQueued": {
+    "message": "대기열에 지정됨"
+  },
+  "perpsStatusRejected": {
+    "message": "거부됨"
+  },
   "perpsTotalBalance": {
     "message": "총 잔액"
   },
   "perpsTradePerps": {
     "message": "무기한 선물 거래하기"
+  },
+  "perpsTrades": {
+    "message": "거래하기"
   },
   "perpsUnrealizedPnl": {
     "message": "미실현 손익"
@@ -5511,6 +5620,10 @@
   },
   "pushPlatformNotificationsSwapCompletedTitle": {
     "message": "스왑 완료"
+  },
+  "qr": {
+    "message": "QR",
+    "description": "Hardware device name"
   },
   "queued": {
     "message": "대기열에 지정됨"
@@ -8440,6 +8553,9 @@
   },
   "unapproved": {
     "message": "승인되지 않음"
+  },
+  "unavailable": {
+    "message": "사용 불가"
   },
   "unexpectedBehavior": {
     "message": "이 동작은 예상치 못한 것이며 계정이 복원되더라도 버그로 신고해야 합니다."

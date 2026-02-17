@@ -530,6 +530,9 @@
   "alertMessageSignInWrongAccount": {
     "message": "Hinihingi sa iyo ng site na ito na mag-sign in gamit ang maling account."
   },
+  "alertMessageSuggestedGasFeeHigh": {
+    "message": "Nagmumungkahi ang site na ito ng mas mataas na bayad sa network kaysa sa kinakailangan. I-edit ang bayad sa network para bumaba ang bayarin."
+  },
   "alertMessageTokenTrustSignalMalicious": {
     "message": "Itinuturing na kahina-hinala ang token na ito. Maaaring magdulot ng pagkawala ng pondo ang interaksyon sa token na ito."
   },
@@ -595,6 +598,9 @@
   },
   "alertReasonSignIn": {
     "message": "Kahina-hinalang kahilingan sa pag-sign in"
+  },
+  "alertReasonSuggestedGasFeeHigh": {
+    "message": "Mataas na bayad sa site"
   },
   "alertReasonTokenTrustSignalMalicious": {
     "message": "Mapaminsalang token"
@@ -1610,6 +1616,10 @@
   "connectAnAccountHeader": {
     "message": "Magkonekta ng account"
   },
+  "connectHardwareDevice": {
+    "message": "Ikonekta ang $1",
+    "description": "$1 is the hardware wallet device name"
+  },
   "connectManually": {
     "message": "Manu-manong kumonekta sa kasalukuyang site"
   },
@@ -2063,6 +2073,9 @@
   "deepLink_theHomePage": {
     "message": "ang home page"
   },
+  "deepLink_theNFTsPage": {
+    "message": "ang page ng mga NFT"
+  },
   "deepLink_theNotificationsPage": {
     "message": "ang pahina ng mga notipikasyon"
   },
@@ -2105,6 +2118,10 @@
   "defiReferralCheckboxLabel": {
     "message": "Pahintulutan ang MetaMask na maglagay ng referral code. Permanente ito. Mag-aalok ng diskwento ang site batay sa kanilang mga tuntunin. May bayad ang MetaMask.",
     "description": "The text for the checkbox label in the DeFi referral confirmation screen"
+  },
+  "defiReferralTitle": {
+    "message": "MetaMask x $1",
+    "description": "The title of the DeFi referral confirmation screen. $1 is the name of the partner"
   },
   "defiTabErrorContent": {
     "message": "Subukang bisitahin muli sa ibang pagkakataon."
@@ -2988,6 +3005,10 @@
     "message": "Ihanda ang wallet mo upang magamit ang web3.",
     "description": "Subtitle text for the balance empty state component explaining the purpose of adding funds"
   },
+  "gmxReferralSubtitle": {
+    "message": "Makatipid ng hanggang 10% sa mga trade na gumagamit ng referral code ng MetaMask.",
+    "description": "The subtitle of the GMX referral confirmation screen"
+  },
   "goToSite": {
     "message": "Magpunta sa site"
   },
@@ -3008,6 +3029,12 @@
   },
   "hardwareWalletConnected": {
     "message": "Nakakonekta ang wallet na hardware"
+  },
+  "hardwareWalletErrorContinueButton": {
+    "message": "Magpatuloy"
+  },
+  "hardwareWalletErrorUnknownErrorTitle": {
+    "message": "Mayroong nang mali"
   },
   "hardwareWalletLegacyDescription": {
     "message": "(legacy)",
@@ -3484,6 +3511,10 @@
   "leaveMetaMaskDesc": {
     "message": "Bibisita ka sa isang site sa labas ng MetaMask. I-double-check ang URL bago magpatuloy."
   },
+  "ledger": {
+    "message": "Ledger",
+    "description": "Hardware device name"
+  },
   "ledgerAccountRestriction": {
     "message": "Kailangan mong gamitin ang huli mong account bago ka magdagdag ng panibago."
   },
@@ -3608,6 +3639,9 @@
   "lockTimeInvalid": {
     "message": "Ang lock time ay dapat na isang numero sa pagitan ng 0 at 10080"
   },
+  "logOut": {
+    "message": "Mag-log out"
+  },
   "loginErrorConnectButton": {
     "message": "Subukang muli"
   },
@@ -3670,6 +3704,9 @@
     "message": "Siguraduhing walang tumitingin",
     "description": "Warning to users to be care while creating and saving their new Secret Recovery Phrase"
   },
+  "manage": {
+    "message": "Pamahalaan"
+  },
   "manageDefaultSettings": {
     "message": "Pamahalaan ang mga default na setting sa pagkapribado"
   },
@@ -3727,6 +3764,14 @@
   },
   "memo": {
     "message": "memo"
+  },
+  "merklRewardsToastInProgress": {
+    "message": "Pinoproseso ang mUSD bonus mo",
+    "description": "Toast message shown when a Merkl reward claim transaction is being processed"
+  },
+  "merklRewardsToastSuccess": {
+    "message": "Ang mUSD na bonus mo ay narito na!",
+    "description": "Toast message shown when a Merkl reward claim transaction is confirmed"
   },
   "message": {
     "message": "Mensahe"
@@ -3877,6 +3922,10 @@
   },
   "multichainAddressViewAll": {
     "message": "Tingnan lahat"
+  },
+  "multichainProviderAccess": {
+    "message": "Ibigay sa Multichain provider ang access sa $1",
+    "description": "The parameter is the name of the requesting origin"
   },
   "multichainQuoteCardRateExplanation": {
     "message": "Ang pinakamagandang rate na nakita namin mula sa mga provider, kabilang ang bayad sa provider at $1% bayad sa MetaMask."
@@ -4268,6 +4317,9 @@
   "noHardwareWalletOrSnapsSupport": {
     "message": "Ang mga Snap, at karamihan sa mga hardware wallet, ay hindi gagana sa iyong kasalukuyang bersyon ng browser."
   },
+  "noMMFeeSwapping": {
+    "message": "Walang bayad sa MetaMask"
+  },
   "noNetworkFee": {
     "message": "Walanag bayad sa network"
   },
@@ -4622,6 +4674,10 @@
   "onboardingSrpInputPlaceholder": {
     "message": "Magdagdag ng espasyo sa bawat salita at tiyakin na walang nanonood."
   },
+  "oneKey": {
+    "message": "OneKey",
+    "description": "Hardware device name"
+  },
   "only": {
     "message": "lang"
   },
@@ -4929,6 +4985,10 @@
     "message": "Payagan ang $1 na mag-imbak, mag-update, at mag-retrieve ng datos sa secure na paraan gamit ang pag-encrypt. Hindi maa-access ng ibang mga snap ang impormasyong ito.",
     "description": "An extended description for the `snap_manageState` permission. $1 is the snap name."
   },
+  "permission_multichainProvider": {
+    "message": "I-access ang Multichain provider.",
+    "description": "The description for the `endowment:multichain-provider` permission"
+  },
   "permission_multichainProviderDescription": {
     "message": "Payagan ang $1 na makipag-ugnayan sa MetaMask nang direkta, para mabasa nito ang datos mula sa blockchain at makapagmungkahi ng mga mensahe at transaksyon.",
     "description": "An extended description for the `endowment:multichain-provider` permission. $1 is the snap name."
@@ -5083,6 +5143,13 @@
   "perpsAutoClose": {
     "message": "Awtomatikong nagsasara"
   },
+  "perpsAvailable": {
+    "message": "available",
+    "description": "is the available balance amount"
+  },
+  "perpsClose": {
+    "message": "Isara"
+  },
   "perpsCloseAll": {
     "message": "Isara lahat"
   },
@@ -5092,11 +5159,20 @@
   "perpsContactSupport": {
     "message": "Kontakin ang suporta"
   },
+  "perpsDateToday": {
+    "message": "Ngayong araw"
+  },
+  "perpsDateYesterday": {
+    "message": "Kahapon"
+  },
   "perpsDepositActivityTitle": {
     "message": "Mga Pinondohang Perp"
   },
   "perpsDepositTitle": {
     "message": "Pinondohang perps account"
+  },
+  "perpsDeposits": {
+    "message": "Mga deposito"
   },
   "perpsDetails": {
     "message": "Mga detalye"
@@ -5119,6 +5195,9 @@
   "perpsExploreStocksAndCommodities": {
     "message": "Tuklasin ang mga stock at commodity"
   },
+  "perpsFees": {
+    "message": "Mga Bayarin"
+  },
   "perpsFilterAll": {
     "message": "Lahat"
   },
@@ -5130,6 +5209,9 @@
   },
   "perpsFilterStocks": {
     "message": "Stocks"
+  },
+  "perpsFunding": {
+    "message": "Pagpopondo"
   },
   "perpsFundingPayments": {
     "message": "Mga pagbabayad sa pagpopondo"
@@ -5145,6 +5227,9 @@
   },
   "perpsLearnMore": {
     "message": "Matuto pa."
+  },
+  "perpsLeverage": {
+    "message": "Leverage"
   },
   "perpsLimit": {
     "message": "Limit"
@@ -5170,6 +5255,9 @@
   },
   "perpsMarkets": {
     "message": "Market"
+  },
+  "perpsModify": {
+    "message": "Baguhin"
   },
   "perpsMore": {
     "message": "Higit pa"
@@ -5228,11 +5316,32 @@
   "perpsStats": {
     "message": "Estadistika"
   },
+  "perpsStatusCanceled": {
+    "message": "Nakansela"
+  },
+  "perpsStatusCompleted": {
+    "message": "Nakumpleto"
+  },
+  "perpsStatusFilled": {
+    "message": "Na-fill"
+  },
+  "perpsStatusOpen": {
+    "message": "Bukas"
+  },
+  "perpsStatusQueued": {
+    "message": "Naka-queue"
+  },
+  "perpsStatusRejected": {
+    "message": "Tinanggihan"
+  },
   "perpsTotalBalance": {
     "message": "Kabuuang Balanse"
   },
   "perpsTradePerps": {
     "message": "Mag-trade ng perps"
+  },
+  "perpsTrades": {
+    "message": "Mga Trade"
   },
   "perpsUnrealizedPnl": {
     "message": "Unrealized P&L"
@@ -5511,6 +5620,10 @@
   },
   "pushPlatformNotificationsSwapCompletedTitle": {
     "message": "Nakumpleto ang pag-swap"
+  },
+  "qr": {
+    "message": "QR",
+    "description": "Hardware device name"
   },
   "queued": {
     "message": "Naka-queue"
@@ -8440,6 +8553,9 @@
   },
   "unapproved": {
     "message": "Hindi inaprubahan"
+  },
+  "unavailable": {
+    "message": "Hindi available"
   },
   "unexpectedBehavior": {
     "message": "Hindi inaasahan ang pangyayaring ito at dapat itong iulat bilang bug, kahit na maibalik ang iyong mga account."

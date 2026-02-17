@@ -530,6 +530,9 @@
   "alertMessageSignInWrongAccount": {
     "message": "Trang web này yêu cầu bạn đăng nhập bằng tài khoản không đúng."
   },
+  "alertMessageSuggestedGasFeeHigh": {
+    "message": "Trang web này đang đề xuất một mức phí mạng cao hơn mức cần thiết. Hãy chỉnh sửa phí mạng để trả ít hơn."
+  },
   "alertMessageTokenTrustSignalMalicious": {
     "message": "Token này đã được xác định là độc hại. Tương tác với token này có thể khiến bạn mất tiền."
   },
@@ -595,6 +598,9 @@
   },
   "alertReasonSignIn": {
     "message": "Yêu cầu đăng nhập đáng ngờ"
+  },
+  "alertReasonSuggestedGasFeeHigh": {
+    "message": "Phí trang web cao"
   },
   "alertReasonTokenTrustSignalMalicious": {
     "message": "Token độc hại"
@@ -1610,6 +1616,10 @@
   "connectAnAccountHeader": {
     "message": "Kết nối tài khoản"
   },
+  "connectHardwareDevice": {
+    "message": "Kết nối $1",
+    "description": "$1 is the hardware wallet device name"
+  },
   "connectManually": {
     "message": "Kết nối thủ công với trang web hiện tại"
   },
@@ -2063,6 +2073,9 @@
   "deepLink_theHomePage": {
     "message": "trang chủ"
   },
+  "deepLink_theNFTsPage": {
+    "message": "trang NFT"
+  },
   "deepLink_theNotificationsPage": {
     "message": "trang thông báo"
   },
@@ -2105,6 +2118,10 @@
   "defiReferralCheckboxLabel": {
     "message": "Cho phép MetaMask thêm mã giới thiệu. Hành động này là vĩnh viễn. Trang web cung cấp chiết khấu theo điều khoản của họ. MetaMask nhận được một khoản phí.",
     "description": "The text for the checkbox label in the DeFi referral confirmation screen"
+  },
+  "defiReferralTitle": {
+    "message": "MetaMask x $1",
+    "description": "The title of the DeFi referral confirmation screen. $1 is the name of the partner"
   },
   "defiTabErrorContent": {
     "message": "Hãy thử truy cập lại sau."
@@ -2988,6 +3005,10 @@
     "message": "Chuẩn bị ví của bạn để sử dụng web3",
     "description": "Subtitle text for the balance empty state component explaining the purpose of adding funds"
   },
+  "gmxReferralSubtitle": {
+    "message": "Tiết kiệm đến 10% khi giao dịch với mã giới thiệu MetaMask.",
+    "description": "The subtitle of the GMX referral confirmation screen"
+  },
   "goToSite": {
     "message": "Đến trang web"
   },
@@ -3008,6 +3029,12 @@
   },
   "hardwareWalletConnected": {
     "message": "Đã kết nối với ví cứng"
+  },
+  "hardwareWalletErrorContinueButton": {
+    "message": "Tiếp tục"
+  },
+  "hardwareWalletErrorUnknownErrorTitle": {
+    "message": "Đã xảy ra sự cố"
   },
   "hardwareWalletLegacyDescription": {
     "message": "(cũ)",
@@ -3484,6 +3511,10 @@
   "leaveMetaMaskDesc": {
     "message": "Bạn sắp truy cập một trang web bên ngoài MetaMask. Hãy kiểm tra kỹ đường dẫn URL trước khi tiếp tục."
   },
+  "ledger": {
+    "message": "Ledger",
+    "description": "Hardware device name"
+  },
   "ledgerAccountRestriction": {
     "message": "Bạn cần sử dụng tài khoản gần đây nhất thì mới có thể thêm một tài khoản mới."
   },
@@ -3608,6 +3639,9 @@
   "lockTimeInvalid": {
     "message": "Thời gian khóa phải là một số từ 0 đến 10080"
   },
+  "logOut": {
+    "message": "Đăng xuất"
+  },
   "loginErrorConnectButton": {
     "message": "Thử lại"
   },
@@ -3670,6 +3704,9 @@
     "message": "Đảm bảo không có ai đang nhìn",
     "description": "Warning to users to be care while creating and saving their new Secret Recovery Phrase"
   },
+  "manage": {
+    "message": "Quản lý"
+  },
   "manageDefaultSettings": {
     "message": "Quản lý cài đặt mặc định"
   },
@@ -3727,6 +3764,14 @@
   },
   "memo": {
     "message": "bản ghi nhớ"
+  },
+  "merklRewardsToastInProgress": {
+    "message": "Khoản thưởng mUSD của bạn đang được xử lý",
+    "description": "Toast message shown when a Merkl reward claim transaction is being processed"
+  },
+  "merklRewardsToastSuccess": {
+    "message": "Khoản thưởng mUSD của bạn đã có!",
+    "description": "Toast message shown when a Merkl reward claim transaction is confirmed"
   },
   "message": {
     "message": "Thông báo"
@@ -3877,6 +3922,10 @@
   },
   "multichainAddressViewAll": {
     "message": "Xem tất cả"
+  },
+  "multichainProviderAccess": {
+    "message": "Cấp quyền truy cập $1 cho nhà cung cấp Multichain",
+    "description": "The parameter is the name of the requesting origin"
   },
   "multichainQuoteCardRateExplanation": {
     "message": "Mức tỷ giá tốt nhất chúng tôi tìm được từ các nhà cung cấp, đã bao gồm phí nhà cung cấp và phí $1% của MetaMask."
@@ -4268,6 +4317,9 @@
   "noHardwareWalletOrSnapsSupport": {
     "message": "Snap và hầu hết các ví cứng sẽ không hoạt động với phiên bản trình duyệt hiện tại của bạn."
   },
+  "noMMFeeSwapping": {
+    "message": "Không có phí MetaMask"
+  },
   "noNetworkFee": {
     "message": "Không có phí mạng"
   },
@@ -4622,6 +4674,10 @@
   "onboardingSrpInputPlaceholder": {
     "message": "Thêm dấu cách giữa mỗi từ và đảm bảo không có ai đang nhìn."
   },
+  "oneKey": {
+    "message": "OneKey",
+    "description": "Hardware device name"
+  },
   "only": {
     "message": "chỉ"
   },
@@ -4929,6 +4985,10 @@
     "message": "Cho phép $1 lưu trữ, cập nhật và truy xuất dữ liệu một cách an toàn bằng mã hóa. Các Snap khác không thể truy cập thông tin này.",
     "description": "An extended description for the `snap_manageState` permission. $1 is the snap name."
   },
+  "permission_multichainProvider": {
+    "message": "Truy cập nhà cung cấp Multichain.",
+    "description": "The description for the `endowment:multichain-provider` permission"
+  },
   "permission_multichainProviderDescription": {
     "message": "Cho phép $1 giao tiếp trực tiếp với MetaMask để đọc dữ liệu từ chuỗi khối và đề xuất các tin nhắn và giao dịch.",
     "description": "An extended description for the `endowment:multichain-provider` permission. $1 is the snap name."
@@ -5083,6 +5143,13 @@
   "perpsAutoClose": {
     "message": "Tự động đóng"
   },
+  "perpsAvailable": {
+    "message": "khả dụng",
+    "description": "is the available balance amount"
+  },
+  "perpsClose": {
+    "message": "Đóng"
+  },
   "perpsCloseAll": {
     "message": "Đóng tất cả"
   },
@@ -5092,11 +5159,20 @@
   "perpsContactSupport": {
     "message": "Liên hệ bộ phận hỗ trợ"
   },
+  "perpsDateToday": {
+    "message": "Hôm nay"
+  },
+  "perpsDateYesterday": {
+    "message": "Hôm qua"
+  },
   "perpsDepositActivityTitle": {
     "message": "Hợp đồng vĩnh cửu đã được nạp tiền"
   },
   "perpsDepositTitle": {
     "message": "Đã nạp tiền tài khoản vĩnh cửu"
+  },
+  "perpsDeposits": {
+    "message": "Nạp tiền"
   },
   "perpsDetails": {
     "message": "Chi tiết"
@@ -5119,6 +5195,9 @@
   "perpsExploreStocksAndCommodities": {
     "message": "Khám phá cổ phiếu và hàng hóa"
   },
+  "perpsFees": {
+    "message": "Phí"
+  },
   "perpsFilterAll": {
     "message": "Tất cả"
   },
@@ -5130,6 +5209,9 @@
   },
   "perpsFilterStocks": {
     "message": "Cổ phiếu"
+  },
+  "perpsFunding": {
+    "message": "Tài trợ"
   },
   "perpsFundingPayments": {
     "message": "Thanh toán phí tài trợ"
@@ -5145,6 +5227,9 @@
   },
   "perpsLearnMore": {
     "message": "Tìm hiểu thêm"
+  },
+  "perpsLeverage": {
+    "message": "Đòn bẩy"
   },
   "perpsLimit": {
     "message": "Giới hạn"
@@ -5170,6 +5255,9 @@
   },
   "perpsMarkets": {
     "message": "Thị trường"
+  },
+  "perpsModify": {
+    "message": "Chỉnh sửa"
   },
   "perpsMore": {
     "message": "Thêm"
@@ -5228,11 +5316,32 @@
   "perpsStats": {
     "message": "Thống kê"
   },
+  "perpsStatusCanceled": {
+    "message": "Đã hủy"
+  },
+  "perpsStatusCompleted": {
+    "message": "Đã hoàn tất"
+  },
+  "perpsStatusFilled": {
+    "message": "Đã khớp"
+  },
+  "perpsStatusOpen": {
+    "message": "Mở"
+  },
+  "perpsStatusQueued": {
+    "message": "Đã đưa vào hàng đợi"
+  },
+  "perpsStatusRejected": {
+    "message": "Bị từ chối"
+  },
   "perpsTotalBalance": {
     "message": "Tổng số dư"
   },
   "perpsTradePerps": {
     "message": "Giao dịch hợp đồng vĩnh cửu"
+  },
+  "perpsTrades": {
+    "message": "Giao dịch"
   },
   "perpsUnrealizedPnl": {
     "message": "Lãi/Lỗ chưa thực hiện"
@@ -5511,6 +5620,10 @@
   },
   "pushPlatformNotificationsSwapCompletedTitle": {
     "message": "Đã hoàn tất hoán đổi"
+  },
+  "qr": {
+    "message": "QR",
+    "description": "Hardware device name"
   },
   "queued": {
     "message": "Đã đưa vào hàng đợi"
@@ -8440,6 +8553,9 @@
   },
   "unapproved": {
     "message": "Chưa chấp thuận"
+  },
+  "unavailable": {
+    "message": "Không khả dụng"
   },
   "unexpectedBehavior": {
     "message": "Đây là hành vi bất thường và cần được báo cáo như một lỗi, ngay cả khi tài khoản của bạn đã được khôi phục."

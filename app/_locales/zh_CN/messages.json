@@ -530,6 +530,9 @@
   "alertMessageSignInWrongAccount": {
     "message": "此网站要求您使用错误的账户登录。"
   },
+  "alertMessageSuggestedGasFeeHigh": {
+    "message": "该网站建议的网络费用超出必要范围。请编辑网络费用以支付更少费用。"
+  },
   "alertMessageTokenTrustSignalMalicious": {
     "message": "此代币已识别为恶意代币。与之交互可能导致资金损失。"
   },
@@ -595,6 +598,9 @@
   },
   "alertReasonSignIn": {
     "message": "可疑登录请求"
+  },
+  "alertReasonSuggestedGasFeeHigh": {
+    "message": "网站费用过高"
   },
   "alertReasonTokenTrustSignalMalicious": {
     "message": "恶意代币"
@@ -1610,6 +1616,10 @@
   "connectAnAccountHeader": {
     "message": "连接账户"
   },
+  "connectHardwareDevice": {
+    "message": "连接$1",
+    "description": "$1 is the hardware wallet device name"
+  },
   "connectManually": {
     "message": "手动连接到当前站点"
   },
@@ -2063,6 +2073,9 @@
   "deepLink_theHomePage": {
     "message": "主页"
   },
+  "deepLink_theNFTsPage": {
+    "message": "NFT 页面"
+  },
   "deepLink_theNotificationsPage": {
     "message": "通知页面"
   },
@@ -2105,6 +2118,10 @@
   "defiReferralCheckboxLabel": {
     "message": "允许 MetaMask 添加推荐码。此设置为永久有效。相关网站将根据其条款提供折扣。MetaMask 将从中收取费用。",
     "description": "The text for the checkbox label in the DeFi referral confirmation screen"
+  },
+  "defiReferralTitle": {
+    "message": "MetaMask x $1",
+    "description": "The title of the DeFi referral confirmation screen. $1 is the name of the partner"
   },
   "defiTabErrorContent": {
     "message": "请稍后再次尝试访问。"
@@ -2988,6 +3005,10 @@
     "message": "准备好钱包以便使用 Web3",
     "description": "Subtitle text for the balance empty state component explaining the purpose of adding funds"
   },
+  "gmxReferralSubtitle": {
+    "message": "使用 MetaMask 推荐码交易费用最高可节省 10%。",
+    "description": "The subtitle of the GMX referral confirmation screen"
+  },
   "goToSite": {
     "message": "转到网站"
   },
@@ -3008,6 +3029,12 @@
   },
   "hardwareWalletConnected": {
     "message": "已连接的硬件钱包"
+  },
+  "hardwareWalletErrorContinueButton": {
+    "message": "继续"
+  },
+  "hardwareWalletErrorUnknownErrorTitle": {
+    "message": "出错了"
   },
   "hardwareWalletLegacyDescription": {
     "message": "（旧）",
@@ -3484,6 +3511,10 @@
   "leaveMetaMaskDesc": {
     "message": "您即将访问 MetaMask 之外的网站。继续之前请仔细检查 URL。"
   },
+  "ledger": {
+    "message": "Ledger",
+    "description": "Hardware device name"
+  },
   "ledgerAccountRestriction": {
     "message": "您需要先使用最后一个账户，然后才能添加新账户。"
   },
@@ -3608,6 +3639,9 @@
   "lockTimeInvalid": {
     "message": "锁定时间必须是 0 到 10080 之间的数字"
   },
+  "logOut": {
+    "message": "退出登录"
+  },
   "loginErrorConnectButton": {
     "message": "重试"
   },
@@ -3670,6 +3704,9 @@
     "message": "请确保没有人在看您的屏幕",
     "description": "Warning to users to be care while creating and saving their new Secret Recovery Phrase"
   },
+  "manage": {
+    "message": "管理"
+  },
   "manageDefaultSettings": {
     "message": "管理默认隐私设置"
   },
@@ -3728,6 +3765,14 @@
   "memo": {
     "message": "备忘录"
   },
+  "merklRewardsToastInProgress": {
+    "message": "您的 mUSD 奖励正在处理中",
+    "description": "Toast message shown when a Merkl reward claim transaction is being processed"
+  },
+  "merklRewardsToastSuccess": {
+    "message": "您的 mUSD 奖励已到账！",
+    "description": "Toast message shown when a Merkl reward claim transaction is confirmed"
+  },
   "message": {
     "message": "消息"
   },
@@ -3773,9 +3818,6 @@
   },
   "metrics": {
     "message": "指标"
-  },
-  "minimumReceivedExplanation": {
-    "message": "若交易处理期间价格发生波动，根据您设置的滑移范围，此为您将获得的最低金额。该估算值由流动性提供商提供，因此实际到账金额可能有所差异。"
   },
   "minimumReceivedExplanationTitle": {
     "message": "最低收款金额"
@@ -3877,6 +3919,10 @@
   },
   "multichainAddressViewAll": {
     "message": "查看全部"
+  },
+  "multichainProviderAccess": {
+    "message": "授予 Multichain 提供商对 $1 的访问权限",
+    "description": "The parameter is the name of the requesting origin"
   },
   "multichainQuoteCardRateExplanation": {
     "message": "我们从服务商找到的最优价格，包括服务商费用及 $1% 的 MetaMask 手续费。"
@@ -4268,6 +4314,9 @@
   "noHardwareWalletOrSnapsSupport": {
     "message": "Snaps 和大多数硬件钱包与您的当前浏览器版本不兼容。"
   },
+  "noMMFeeSwapping": {
+    "message": "无 MetaMask 费用"
+  },
   "noNetworkFee": {
     "message": "无网络费"
   },
@@ -4622,6 +4671,10 @@
   "onboardingSrpInputPlaceholder": {
     "message": "在每个单词之间添加一个空格，确保无人看到。"
   },
+  "oneKey": {
+    "message": "OneKey",
+    "description": "Hardware device name"
+  },
   "only": {
     "message": "仅"
   },
@@ -4929,6 +4982,10 @@
     "message": "允许 $1 通过加密安全地存储、更新和检索数据。其他 snap 无法访问此信息。",
     "description": "An extended description for the `snap_manageState` permission. $1 is the snap name."
   },
+  "permission_multichainProvider": {
+    "message": "访问 Multichain 提供商。",
+    "description": "The description for the `endowment:multichain-provider` permission"
+  },
   "permission_multichainProviderDescription": {
     "message": "允许 $1 直接与 MetaMask 通信，使其可以从区块链中读取数据，并提供消息和交易建议。",
     "description": "An extended description for the `endowment:multichain-provider` permission. $1 is the snap name."
@@ -5083,6 +5140,13 @@
   "perpsAutoClose": {
     "message": "自动平仓"
   },
+  "perpsAvailable": {
+    "message": "可用",
+    "description": "is the available balance amount"
+  },
+  "perpsClose": {
+    "message": "关闭"
+  },
   "perpsCloseAll": {
     "message": "全部平仓"
   },
@@ -5092,11 +5156,20 @@
   "perpsContactSupport": {
     "message": "联系支持团队"
   },
+  "perpsDateToday": {
+    "message": "今天"
+  },
+  "perpsDateYesterday": {
+    "message": "昨天"
+  },
   "perpsDepositActivityTitle": {
     "message": "已注资的永续合约"
   },
   "perpsDepositTitle": {
     "message": "已注资的永续合约账户"
+  },
+  "perpsDeposits": {
+    "message": "保证金"
   },
   "perpsDetails": {
     "message": "详情"
@@ -5119,6 +5192,9 @@
   "perpsExploreStocksAndCommodities": {
     "message": "探索股票与大宗商品"
   },
+  "perpsFees": {
+    "message": "费用"
+  },
   "perpsFilterAll": {
     "message": "所有"
   },
@@ -5130,6 +5206,9 @@
   },
   "perpsFilterStocks": {
     "message": "股票"
+  },
+  "perpsFunding": {
+    "message": "资金"
   },
   "perpsFundingPayments": {
     "message": "资金费用"
@@ -5145,6 +5224,9 @@
   },
   "perpsLearnMore": {
     "message": "了解更多。"
+  },
+  "perpsLeverage": {
+    "message": "杠杆"
   },
   "perpsLimit": {
     "message": "限制"
@@ -5170,6 +5252,9 @@
   },
   "perpsMarkets": {
     "message": "市场"
+  },
+  "perpsModify": {
+    "message": "修改"
   },
   "perpsMore": {
     "message": "展开"
@@ -5228,11 +5313,32 @@
   "perpsStats": {
     "message": "统计数据"
   },
+  "perpsStatusCanceled": {
+    "message": "已取消"
+  },
+  "perpsStatusCompleted": {
+    "message": "已完成"
+  },
+  "perpsStatusFilled": {
+    "message": "已成交"
+  },
+  "perpsStatusOpen": {
+    "message": "未平仓"
+  },
+  "perpsStatusQueued": {
+    "message": "队列中"
+  },
+  "perpsStatusRejected": {
+    "message": "已拒绝"
+  },
   "perpsTotalBalance": {
     "message": "总余额"
   },
   "perpsTradePerps": {
     "message": "交易永续合约"
+  },
+  "perpsTrades": {
+    "message": "交易"
   },
   "perpsUnrealizedPnl": {
     "message": "未实现盈亏"
@@ -5511,6 +5617,10 @@
   },
   "pushPlatformNotificationsSwapCompletedTitle": {
     "message": "兑换已完成"
+  },
+  "qr": {
+    "message": "QR",
+    "description": "Hardware device name"
   },
   "queued": {
     "message": "队列中"
@@ -6993,7 +7103,7 @@
     "message": "我们无法估算燃料。合约中可能存在错误，这笔交易可能会失败。"
   },
   "simulationSettingsModalEnforceSlippage": {
-    "message": "滑移容差"
+    "message": "滑点容差"
   },
   "simulationSettingsModalEnforceSlippageDescription": {
     "message": "设置一个您能接受的余额变化差额。若差额超过该值，交易将无法完成。"
@@ -7002,7 +7112,7 @@
     "message": "强制执行余额变动"
   },
   "simulationSettingsModalEnforceToggleDescription": {
-    "message": "为保障您的资金安全，若发生余额变动或未能满足滑移容差范围，这笔交易将无法完成。"
+    "message": "为保障您的资金安全，若发生余额变动或未能满足滑点容差范围，这笔交易将无法完成。"
   },
   "simulationSettingsModalTitle": {
     "message": "交易设置"
@@ -7044,13 +7154,10 @@
     "message": "启用此选项将跳过在 MetaMask 中打开深度链接时显示的插页式屏幕。“深度链接”（如 https://link.metamask.io/home）会直接唤起 MetaMask 启动；此类链接可能被他人伪装处理。插页式屏幕旨在防止您误开 MetaMask 内可能显示账户、代币、交易记录、余额、设置及其他敏感信息的页面。此设置仅适用于由 MetaMask 签名的链接。"
   },
   "slippage": {
-    "message": "滑移"
+    "message": "滑点"
   },
   "slippageAuto": {
     "message": "自动"
-  },
-  "slippageEditAriaLabel": {
-    "message": "编辑滑移"
   },
   "slippageExplanation": {
     "message": "在交易取消前，您愿意接受的价格波动百分比。"
@@ -8030,7 +8137,7 @@
     "message": "0%滑点"
   },
   "swapsMaxSlippage": {
-    "message": "滑移容差"
+    "message": "滑点容差"
   },
   "swapsViewInActivity": {
     "message": "在活动中查看"
@@ -8440,6 +8547,9 @@
   },
   "unapproved": {
     "message": "未批准"
+  },
+  "unavailable": {
+    "message": "不可用"
   },
   "unexpectedBehavior": {
     "message": "该行为属异常行为，即使账户已成功恢复，仍须作为漏洞提交报告。"

@@ -1616,6 +1616,10 @@
   "connectAnAccountHeader": {
     "message": "Подключить счет"
   },
+  "connectHardwareDevice": {
+    "message": "Подключиться к $1",
+    "description": "$1 is the hardware wallet device name"
+  },
   "connectManually": {
     "message": "Подключиться к текущему сайту вручную"
   },
@@ -3001,6 +3005,10 @@
     "message": "Подготовьте свой кошелек к использованию web3",
     "description": "Subtitle text for the balance empty state component explaining the purpose of adding funds"
   },
+  "gmxReferralSubtitle": {
+    "message": "Экономьте до 10% на сделках с реферальным кодом MetaMask.",
+    "description": "The subtitle of the GMX referral confirmation screen"
+  },
   "goToSite": {
     "message": "Перейти на сайт"
   },
@@ -3021,6 +3029,12 @@
   },
   "hardwareWalletConnected": {
     "message": "Аппаратный кошелек подключен"
+  },
+  "hardwareWalletErrorContinueButton": {
+    "message": "Продолжить"
+  },
+  "hardwareWalletErrorUnknownErrorTitle": {
+    "message": "Что-то пошло не так"
   },
   "hardwareWalletLegacyDescription": {
     "message": "(устаревшие)",
@@ -3497,6 +3511,10 @@
   "leaveMetaMaskDesc": {
     "message": "Вы собираетесь посетить сайт за пределами MetaMask. Прежде чем продолжить, перепроверьте URL-адрес."
   },
+  "ledger": {
+    "message": "Ledger",
+    "description": "Hardware device name"
+  },
   "ledgerAccountRestriction": {
     "message": "Вам необходимо использовать свой последний счет, прежде чем вы сможете добавить новый."
   },
@@ -3621,6 +3639,9 @@
   "lockTimeInvalid": {
     "message": "Время блокировки будет числом от 0 до 10080"
   },
+  "logOut": {
+    "message": "Выйти"
+  },
   "loginErrorConnectButton": {
     "message": "Повторить попытку"
   },
@@ -3683,6 +3704,9 @@
     "message": "Убедитесь, что никто не смотрит",
     "description": "Warning to users to be care while creating and saving their new Secret Recovery Phrase"
   },
+  "manage": {
+    "message": "Управление"
+  },
   "manageDefaultSettings": {
     "message": "Управление настройками конфиденциальности по умолчанию"
   },
@@ -3740,6 +3764,14 @@
   },
   "memo": {
     "message": "заметка"
+  },
+  "merklRewardsToastInProgress": {
+    "message": "Ваш бонус mUSD bonus обрабатывается",
+    "description": "Toast message shown when a Merkl reward claim transaction is being processed"
+  },
+  "merklRewardsToastSuccess": {
+    "message": "Ваш бонус в mUSDуже поступил!",
+    "description": "Toast message shown when a Merkl reward claim transaction is confirmed"
   },
   "message": {
     "message": "Сообщение"
@@ -4642,6 +4674,10 @@
   "onboardingSrpInputPlaceholder": {
     "message": "Добавьте пробелы между всеми словами и убедитесь, что никто не видит."
   },
+  "oneKey": {
+    "message": "OneKey",
+    "description": "Hardware device name"
+  },
   "only": {
     "message": "только"
   },
@@ -5107,6 +5143,13 @@
   "perpsAutoClose": {
     "message": "Автозакрытие"
   },
+  "perpsAvailable": {
+    "message": "доступные",
+    "description": "is the available balance amount"
+  },
+  "perpsClose": {
+    "message": "Закрыть"
+  },
   "perpsCloseAll": {
     "message": "Закрыть все"
   },
@@ -5116,11 +5159,20 @@
   "perpsContactSupport": {
     "message": "Связаться с поддержкой"
   },
+  "perpsDateToday": {
+    "message": "Сегодня"
+  },
+  "perpsDateYesterday": {
+    "message": "Вчера"
+  },
   "perpsDepositActivityTitle": {
     "message": "Оплаченные перпы"
   },
   "perpsDepositTitle": {
     "message": "Счет перпов пополнен"
+  },
+  "perpsDeposits": {
+    "message": "Депозиты"
   },
   "perpsDetails": {
     "message": "Подробности"
@@ -5143,6 +5195,9 @@
   "perpsExploreStocksAndCommodities": {
     "message": "Обзор акций и товаров"
   },
+  "perpsFees": {
+    "message": "Комиссии"
+  },
   "perpsFilterAll": {
     "message": "Все"
   },
@@ -5154,6 +5209,9 @@
   },
   "perpsFilterStocks": {
     "message": "Акции"
+  },
+  "perpsFunding": {
+    "message": "Финансирование"
   },
   "perpsFundingPayments": {
     "message": "Платежи для финансирования"
@@ -5169,6 +5227,9 @@
   },
   "perpsLearnMore": {
     "message": "Узнайте подробнее."
+  },
+  "perpsLeverage": {
+    "message": "Кредитное плечо"
   },
   "perpsLimit": {
     "message": "Лимит"
@@ -5194,6 +5255,9 @@
   },
   "perpsMarkets": {
     "message": "Рынки"
+  },
+  "perpsModify": {
+    "message": "Изменить"
   },
   "perpsMore": {
     "message": "Еще"
@@ -5252,11 +5316,32 @@
   "perpsStats": {
     "message": "Статистика"
   },
+  "perpsStatusCanceled": {
+    "message": "Отменен"
+  },
+  "perpsStatusCompleted": {
+    "message": "Завершено"
+  },
+  "perpsStatusFilled": {
+    "message": "Выполнен"
+  },
+  "perpsStatusOpen": {
+    "message": "Открыть"
+  },
+  "perpsStatusQueued": {
+    "message": "В очереди"
+  },
+  "perpsStatusRejected": {
+    "message": "Неудачно"
+  },
   "perpsTotalBalance": {
     "message": "Общий баланс"
   },
   "perpsTradePerps": {
     "message": "Торгуйте перпами"
+  },
+  "perpsTrades": {
+    "message": "Сделки"
   },
   "perpsUnrealizedPnl": {
     "message": "Нереализованные П/У"
@@ -5535,6 +5620,10 @@
   },
   "pushPlatformNotificationsSwapCompletedTitle": {
     "message": "Обмен выполнен"
+  },
+  "qr": {
+    "message": "QR",
+    "description": "Hardware device name"
   },
   "queued": {
     "message": "В очереди"
@@ -8464,6 +8553,9 @@
   },
   "unapproved": {
     "message": "Не одобрен"
+  },
+  "unavailable": {
+    "message": "Недоступно"
   },
   "unexpectedBehavior": {
     "message": "Такое поведение является неожиданным, и о нем следует сообщить как об ошибке, даже если ваши счета восстановлены."

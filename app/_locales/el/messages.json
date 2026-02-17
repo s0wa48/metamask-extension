@@ -530,6 +530,9 @@
   "alertMessageSignInWrongAccount": {
     "message": "Αυτός ο ιστότοπος σας ζητάει να συνδεθείτε χρησιμοποιώντας λάθος λογαριασμό."
   },
+  "alertMessageSuggestedGasFeeHigh": {
+    "message": "Αυτός ο ιστότοπος προτείνει υψηλότερα τέλη δικτύου απ’ όσο χρειάζεται. Επεξεργαστείτε τα τέλη ώστε να πληρώσετε λιγότερα."
+  },
   "alertMessageTokenTrustSignalMalicious": {
     "message": "Αυτό το token έχει χαρακτηριστεί ως κακόβουλο. Η αλληλεπίδραση με αυτό το token ενδέχεται να οδηγήσει σε απώλεια κεφαλαίων."
   },
@@ -595,6 +598,9 @@
   },
   "alertReasonSignIn": {
     "message": "Ύποπτο αίτημα σύνδεσης"
+  },
+  "alertReasonSuggestedGasFeeHigh": {
+    "message": "Υψηλά τέλη στον ιστότοπο"
   },
   "alertReasonTokenTrustSignalMalicious": {
     "message": "Κακόβουλο token"
@@ -1610,6 +1616,10 @@
   "connectAnAccountHeader": {
     "message": "Σύνδεση λογαριασμού"
   },
+  "connectHardwareDevice": {
+    "message": "Σύνδεση $1",
+    "description": "$1 is the hardware wallet device name"
+  },
   "connectManually": {
     "message": "Χειροκίνητη σύνδεση στον τρέχοντα ιστότοπο"
   },
@@ -2063,6 +2073,9 @@
   "deepLink_theHomePage": {
     "message": "αρχική σελίδα"
   },
+  "deepLink_theNFTsPage": {
+    "message": "η σελίδα με τα NFT"
+  },
   "deepLink_theNotificationsPage": {
     "message": "σελίδα ειδοποιήσεων"
   },
@@ -2105,6 +2118,10 @@
   "defiReferralCheckboxLabel": {
     "message": "Επιτρέψτε στο MetaMask να προσθέσει έναν κωδικό παραπομπής. Αυτό είναι μόνιμο. Ο ιστότοπος προσφέρει εκπτώσεις σύμφωνα με τους όρους του. Το MetaMask λαμβάνει προμήθεια.",
     "description": "The text for the checkbox label in the DeFi referral confirmation screen"
+  },
+  "defiReferralTitle": {
+    "message": "MetaMask x $1",
+    "description": "The title of the DeFi referral confirmation screen. $1 is the name of the partner"
   },
   "defiTabErrorContent": {
     "message": "Προσπαθήστε ξανά αργότερα."
@@ -2988,6 +3005,10 @@
     "message": "Ετοιμάστε το πορτοφόλι σας για χρήση στο web3",
     "description": "Subtitle text for the balance empty state component explaining the purpose of adding funds"
   },
+  "gmxReferralSubtitle": {
+    "message": "Κερδίστε έως και 10% στις συναλλαγές με έναν κωδικό παραπομπής στο MetaMask.",
+    "description": "The subtitle of the GMX referral confirmation screen"
+  },
   "goToSite": {
     "message": "Μετάβαση στον ιστότοπο"
   },
@@ -3008,6 +3029,12 @@
   },
   "hardwareWalletConnected": {
     "message": "Συνδέθηκε το πορτοφόλι υλικού"
+  },
+  "hardwareWalletErrorContinueButton": {
+    "message": "Συνεχίστε"
+  },
+  "hardwareWalletErrorUnknownErrorTitle": {
+    "message": "Κάτι πήγε στραβά"
   },
   "hardwareWalletLegacyDescription": {
     "message": "(legacy)",
@@ -3484,6 +3511,10 @@
   "leaveMetaMaskDesc": {
     "message": "Πρόκειται να επισκεφθείτε έναν ιστότοπο εκτός του MetaMask. Ελέγξτε ξανά τη διεύθυνση URL προτού συνεχίσετε."
   },
+  "ledger": {
+    "message": "Ledger",
+    "description": "Hardware device name"
+  },
   "ledgerAccountRestriction": {
     "message": "Πρέπει να κάνετε χρήση του τελευταίου σας λογαριασμού πριν προσθέσετε έναν νέο."
   },
@@ -3608,6 +3639,9 @@
   "lockTimeInvalid": {
     "message": "Ο χρόνος κλειδώματος πρέπει να είναι ένας αριθμός μεταξύ 0 και 10080"
   },
+  "logOut": {
+    "message": "Αποσύνδεση"
+  },
   "loginErrorConnectButton": {
     "message": "Προσπαθήστε ξανά"
   },
@@ -3670,6 +3704,9 @@
     "message": "Βεβαιωθείτε ότι κανείς δεν κοιτάει",
     "description": "Warning to users to be care while creating and saving their new Secret Recovery Phrase"
   },
+  "manage": {
+    "message": "Διαχείριση"
+  },
   "manageDefaultSettings": {
     "message": "Διαχείριση προεπιλεγμένων ρυθμίσεων"
   },
@@ -3727,6 +3764,14 @@
   },
   "memo": {
     "message": "σημείωση"
+  },
+  "merklRewardsToastInProgress": {
+    "message": "Γίνεται επεξεργασία του μπόνους σας σε mUSD",
+    "description": "Toast message shown when a Merkl reward claim transaction is being processed"
+  },
+  "merklRewardsToastSuccess": {
+    "message": "Το μπόνους σας σε mUSD είναι εδώ!",
+    "description": "Toast message shown when a Merkl reward claim transaction is confirmed"
   },
   "message": {
     "message": "Μήνυμα"
@@ -3877,6 +3922,10 @@
   },
   "multichainAddressViewAll": {
     "message": "Προβολή όλων"
+  },
+  "multichainProviderAccess": {
+    "message": "Παραχωρήστε στον πάροχο Multichain πρόσβαση σε $1",
+    "description": "The parameter is the name of the requesting origin"
   },
   "multichainQuoteCardRateExplanation": {
     "message": "Η καλύτερη τιμή που βρήκαμε από τους παρόχους, συμπεριλαμβανομένων των χρεώσεων τους και προμήθειας $1% του MetaMask."
@@ -4268,6 +4317,9 @@
   "noHardwareWalletOrSnapsSupport": {
     "message": "Τα Snaps και τα περισσότερα πορτοφόλια υλικού δεν θα λειτουργούν με την τρέχουσα έκδοση του προγράμματος περιήγησής σας."
   },
+  "noMMFeeSwapping": {
+    "message": "Χωρίς τέλη στο MetaMask"
+  },
   "noNetworkFee": {
     "message": "Χωρίς τέλη δικτύου"
   },
@@ -4622,6 +4674,10 @@
   "onboardingSrpInputPlaceholder": {
     "message": "Προσθέστε ένα κενό μεταξύ κάθε λέξης και βεβαιωθείτε ότι κανείς δεν παρακολουθεί."
   },
+  "oneKey": {
+    "message": "OneKey",
+    "description": "Hardware device name"
+  },
   "only": {
     "message": "μόνο"
   },
@@ -4929,6 +4985,10 @@
     "message": "Επιτρέψτε στο $1 να αποθηκεύει, να ενημερώνει και να ανακτά δεδομένα με ασφάλεια και με κρυπτογράφηση. Άλλα snaps δεν μπορούν να έχουν πρόσβαση σε αυτές τις πληροφορίες.",
     "description": "An extended description for the `snap_manageState` permission. $1 is the snap name."
   },
+  "permission_multichainProvider": {
+    "message": "Αποκτήστε πρόσβαση στον πάροχο Multichain.",
+    "description": "The description for the `endowment:multichain-provider` permission"
+  },
   "permission_multichainProviderDescription": {
     "message": "Επιτρέψτε στο $1 να επικοινωνεί απευθείας με το MetaMask, προκειμένου να διαβάζει δεδομένα από το blockchain και να προτείνει μηνύματα και συναλλαγές.",
     "description": "An extended description for the `endowment:multichain-provider` permission. $1 is the snap name."
@@ -5083,6 +5143,13 @@
   "perpsAutoClose": {
     "message": "Αυτόματο κλείσιμο"
   },
+  "perpsAvailable": {
+    "message": "διαθέσιμο",
+    "description": "is the available balance amount"
+  },
+  "perpsClose": {
+    "message": "Κλείσιμο"
+  },
   "perpsCloseAll": {
     "message": "Κλείσιμο όλων"
   },
@@ -5092,11 +5159,20 @@
   "perpsContactSupport": {
     "message": "Επικοινωνήστε με την υποστήριξη"
   },
+  "perpsDateToday": {
+    "message": "Σήμερα"
+  },
+  "perpsDateYesterday": {
+    "message": "Χθες"
+  },
   "perpsDepositActivityTitle": {
     "message": "Χρηματοδοτούμενα perpetual συμβόλαια"
   },
   "perpsDepositTitle": {
     "message": "Χρηματοδότηση για perps"
+  },
+  "perpsDeposits": {
+    "message": "Καταθέσεις"
   },
   "perpsDetails": {
     "message": "Λεπτομέρειες"
@@ -5119,6 +5195,9 @@
   "perpsExploreStocksAndCommodities": {
     "message": "Εξερευνήστε μετοχές και εμπορεύματα"
   },
+  "perpsFees": {
+    "message": "Τέλη"
+  },
   "perpsFilterAll": {
     "message": "Όλες"
   },
@@ -5130,6 +5209,9 @@
   },
   "perpsFilterStocks": {
     "message": "Μετοχές"
+  },
+  "perpsFunding": {
+    "message": "Χρηματοδότηση"
   },
   "perpsFundingPayments": {
     "message": "Πληρωμές χρηματοδότησης"
@@ -5145,6 +5227,9 @@
   },
   "perpsLearnMore": {
     "message": "Μάθε περισσότερα"
+  },
+  "perpsLeverage": {
+    "message": "Μόχλευση"
   },
   "perpsLimit": {
     "message": "Όριο"
@@ -5170,6 +5255,9 @@
   },
   "perpsMarkets": {
     "message": "Αγορές"
+  },
+  "perpsModify": {
+    "message": "Τροποποίηση"
   },
   "perpsMore": {
     "message": "Περισσότερα"
@@ -5228,11 +5316,32 @@
   "perpsStats": {
     "message": "Στατιστικά"
   },
+  "perpsStatusCanceled": {
+    "message": "Ακυρώθηκε"
+  },
+  "perpsStatusCompleted": {
+    "message": "Ολοκληρώθηκε"
+  },
+  "perpsStatusFilled": {
+    "message": "Εκτελέστηκε"
+  },
+  "perpsStatusOpen": {
+    "message": "Άνοιγμα"
+  },
+  "perpsStatusQueued": {
+    "message": "Σε Αναμονή"
+  },
+  "perpsStatusRejected": {
+    "message": "Απορρίφθηκε"
+  },
   "perpsTotalBalance": {
     "message": "Συνολικό υπόλοιπο"
   },
   "perpsTradePerps": {
     "message": "Κάντε συναλλαγές με συμβόλαια αορίστου διάρκειας (perps)"
+  },
+  "perpsTrades": {
+    "message": "Συναλλαγές"
   },
   "perpsUnrealizedPnl": {
     "message": "Μη οριστικοποιημένα κέρδη & ζημίες"
@@ -5511,6 +5620,10 @@
   },
   "pushPlatformNotificationsSwapCompletedTitle": {
     "message": "Η ανταλλαγή ολοκληρώθηκε"
+  },
+  "qr": {
+    "message": "QR",
+    "description": "Hardware device name"
   },
   "queued": {
     "message": "Σε Αναμονή"
@@ -8440,6 +8553,9 @@
   },
   "unapproved": {
     "message": "Μη εγκεκριμένο"
+  },
+  "unavailable": {
+    "message": "Μη διαθέσιμο"
   },
   "unexpectedBehavior": {
     "message": "Αυτή η συμπεριφορά είναι απρόβλεπτη και πρέπει να αναφερθεί ως σφάλμα, ακόμη κι αν οι λογαριασμοί σας έχουν αποκατασταθεί."

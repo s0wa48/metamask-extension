@@ -1616,6 +1616,10 @@
   "connectAnAccountHeader": {
     "message": "アカウントの接続"
   },
+  "connectHardwareDevice": {
+    "message": "$1を接続",
+    "description": "$1 is the hardware wallet device name"
+  },
   "connectManually": {
     "message": "現在のサイトに手動で接続"
   },
@@ -3001,6 +3005,10 @@
     "message": "Web3を使用できるようにウォレットを準備しましょう",
     "description": "Subtitle text for the balance empty state component explaining the purpose of adding funds"
   },
+  "gmxReferralSubtitle": {
+    "message": "MetaMaskの紹介コードを使うと、取引手数料が最大10%割引されます。",
+    "description": "The subtitle of the GMX referral confirmation screen"
+  },
   "goToSite": {
     "message": "サイトに移動"
   },
@@ -3021,6 +3029,12 @@
   },
   "hardwareWalletConnected": {
     "message": "ハードウェアウォレットが接続されました"
+  },
+  "hardwareWalletErrorContinueButton": {
+    "message": "続行"
+  },
+  "hardwareWalletErrorUnknownErrorTitle": {
+    "message": "問題が発生しました"
   },
   "hardwareWalletLegacyDescription": {
     "message": "(レガシー)",
@@ -3497,6 +3511,10 @@
   "leaveMetaMaskDesc": {
     "message": "MetaMask以外のサイトにアクセスしようとしています。続行する前にURLをもう一度確認してください。"
   },
+  "ledger": {
+    "message": "Ledger",
+    "description": "Hardware device name"
+  },
   "ledgerAccountRestriction": {
     "message": "新しいアカウントを追加するには、その前に最後のアカウントを使用する必要があります。"
   },
@@ -3621,6 +3639,9 @@
   "lockTimeInvalid": {
     "message": "ロック時間は0～10080の間の数字で設定する必要があります"
   },
+  "logOut": {
+    "message": "ログアウト"
+  },
   "loginErrorConnectButton": {
     "message": "再試行"
   },
@@ -3683,6 +3704,9 @@
     "message": "誰にも見られていないことを確認してください",
     "description": "Warning to users to be care while creating and saving their new Secret Recovery Phrase"
   },
+  "manage": {
+    "message": "管理"
+  },
   "manageDefaultSettings": {
     "message": "デフォルトのプライバシー設定の管理"
   },
@@ -3740,6 +3764,14 @@
   },
   "memo": {
     "message": "メモ"
+  },
+  "merklRewardsToastInProgress": {
+    "message": "mUSDのボーナスを処理しています",
+    "description": "Toast message shown when a Merkl reward claim transaction is being processed"
+  },
+  "merklRewardsToastSuccess": {
+    "message": "mUSDのボーナスを獲得しました！",
+    "description": "Toast message shown when a Merkl reward claim transaction is confirmed"
   },
   "message": {
     "message": "メッセージ"
@@ -4642,6 +4674,10 @@
   "onboardingSrpInputPlaceholder": {
     "message": "各単語の間に半角スペースを追加して、誰にも見られていないことを確認してください。"
   },
+  "oneKey": {
+    "message": "OneKey",
+    "description": "Hardware device name"
+  },
   "only": {
     "message": "のみ"
   },
@@ -5107,6 +5143,13 @@
   "perpsAutoClose": {
     "message": "自動クローズ"
   },
+  "perpsAvailable": {
+    "message": "使用可能",
+    "description": "is the available balance amount"
+  },
+  "perpsClose": {
+    "message": "閉じる"
+  },
   "perpsCloseAll": {
     "message": "すべてクローズ"
   },
@@ -5116,11 +5159,20 @@
   "perpsContactSupport": {
     "message": "サポートへのお問い合わせ"
   },
+  "perpsDateToday": {
+    "message": "今日"
+  },
+  "perpsDateYesterday": {
+    "message": "昨日"
+  },
   "perpsDepositActivityTitle": {
     "message": "パーペチュアルに入金しました"
   },
   "perpsDepositTitle": {
     "message": "パーペチュアルアカウントに入金しました"
+  },
+  "perpsDeposits": {
+    "message": "デポジット"
   },
   "perpsDetails": {
     "message": "詳細"
@@ -5143,6 +5195,9 @@
   "perpsExploreStocksAndCommodities": {
     "message": "株式や商品先物を探す"
   },
+  "perpsFees": {
+    "message": "手数料"
+  },
   "perpsFilterAll": {
     "message": "すべて"
   },
@@ -5154,6 +5209,9 @@
   },
   "perpsFilterStocks": {
     "message": "株式"
+  },
+  "perpsFunding": {
+    "message": "入金"
   },
   "perpsFundingPayments": {
     "message": "資金調達率の支払い"
@@ -5169,6 +5227,9 @@
   },
   "perpsLearnMore": {
     "message": "詳細。"
+  },
+  "perpsLeverage": {
+    "message": "レバレッジ"
   },
   "perpsLimit": {
     "message": "リミット"
@@ -5194,6 +5255,9 @@
   },
   "perpsMarkets": {
     "message": "市場"
+  },
+  "perpsModify": {
+    "message": "変更"
   },
   "perpsMore": {
     "message": "さらに表示"
@@ -5252,11 +5316,32 @@
   "perpsStats": {
     "message": "統計"
   },
+  "perpsStatusCanceled": {
+    "message": "取消済"
+  },
+  "perpsStatusCompleted": {
+    "message": "完了"
+  },
+  "perpsStatusFilled": {
+    "message": "約定済"
+  },
+  "perpsStatusOpen": {
+    "message": "未約定"
+  },
+  "perpsStatusQueued": {
+    "message": "キュー待ち"
+  },
+  "perpsStatusRejected": {
+    "message": "拒否されました"
+  },
   "perpsTotalBalance": {
     "message": "合計残高"
   },
   "perpsTradePerps": {
     "message": "パーペチュアルを取引"
+  },
+  "perpsTrades": {
+    "message": "取引"
   },
   "perpsUnrealizedPnl": {
     "message": "含み損益"
@@ -5535,6 +5620,10 @@
   },
   "pushPlatformNotificationsSwapCompletedTitle": {
     "message": "スワップ完了"
+  },
+  "qr": {
+    "message": "QR",
+    "description": "Hardware device name"
   },
   "queued": {
     "message": "キュー待ち"
@@ -8464,6 +8553,9 @@
   },
   "unapproved": {
     "message": "未承認"
+  },
+  "unavailable": {
+    "message": "利用不可"
   },
   "unexpectedBehavior": {
     "message": "これは予期せぬ動作なので、アカウントが復元されたとしても、バグとして報告すべきです。"

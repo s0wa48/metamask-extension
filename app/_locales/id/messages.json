@@ -530,6 +530,9 @@
   "alertMessageSignInWrongAccount": {
     "message": "Situs ini meminta Anda masuk menggunakan akun yang salah."
   },
+  "alertMessageSuggestedGasFeeHigh": {
+    "message": "Situs ini menyarankan biaya jaringan yang lebih tinggi dari yang seharusnya. Edit biaya jaringan agar Anda membayar lebih murah."
+  },
   "alertMessageTokenTrustSignalMalicious": {
     "message": "Token ini telah diidentifikasi sebagai berbahaya. Interaksi dengan token ini dapat mengakibatkan hilangnya dana."
   },
@@ -595,6 +598,9 @@
   },
   "alertReasonSignIn": {
     "message": "Permintaan masuk yang mencurigakan"
+  },
+  "alertReasonSuggestedGasFeeHigh": {
+    "message": "Biaya situs tinggi"
   },
   "alertReasonTokenTrustSignalMalicious": {
     "message": "Token berbahaya"
@@ -1610,6 +1616,10 @@
   "connectAnAccountHeader": {
     "message": "Hubungkan akun"
   },
+  "connectHardwareDevice": {
+    "message": "Hubungkan $1",
+    "description": "$1 is the hardware wallet device name"
+  },
   "connectManually": {
     "message": "Hubungkan ke situs saat ini secara manual"
   },
@@ -2063,6 +2073,9 @@
   "deepLink_theHomePage": {
     "message": "halaman beranda"
   },
+  "deepLink_theNFTsPage": {
+    "message": "halaman NFT"
+  },
   "deepLink_theNotificationsPage": {
     "message": "halaman notifikasi"
   },
@@ -2105,6 +2118,10 @@
   "defiReferralCheckboxLabel": {
     "message": "Izinkan MetaMask menambahkan kode rujukan. Kode ini bersifat permanen. Situs ini menawarkan diskon sesuai ketentuan mereka. MetaMask mendapatkan komisi.",
     "description": "The text for the checkbox label in the DeFi referral confirmation screen"
+  },
+  "defiReferralTitle": {
+    "message": "MetaMask x $1",
+    "description": "The title of the DeFi referral confirmation screen. $1 is the name of the partner"
   },
   "defiTabErrorContent": {
     "message": "Coba kunjungi lagi nanti."
@@ -2988,6 +3005,10 @@
     "message": "Siapkan dompet Anda untuk menggunakan web3",
     "description": "Subtitle text for the balance empty state component explaining the purpose of adding funds"
   },
+  "gmxReferralSubtitle": {
+    "message": "Hemat hingga 10% untuk perdagangan dengan kode rujukan MetaMask.",
+    "description": "The subtitle of the GMX referral confirmation screen"
+  },
   "goToSite": {
     "message": "Buka situs"
   },
@@ -3008,6 +3029,12 @@
   },
   "hardwareWalletConnected": {
     "message": "Dompet perangkat keras terhubung"
+  },
+  "hardwareWalletErrorContinueButton": {
+    "message": "Lanjutkan"
+  },
+  "hardwareWalletErrorUnknownErrorTitle": {
+    "message": "Terjadi kesalahan"
   },
   "hardwareWalletLegacyDescription": {
     "message": "(legacy)",
@@ -3484,6 +3511,10 @@
   "leaveMetaMaskDesc": {
     "message": "Anda akan mengunjungi situs di luar MetaMask. Periksa kembali URL sebelum melanjutkan."
   },
+  "ledger": {
+    "message": "Ledger",
+    "description": "Hardware device name"
+  },
   "ledgerAccountRestriction": {
     "message": "Manfaatkan akun terakhir Anda sebelum menambahkan yang baru."
   },
@@ -3608,6 +3639,9 @@
   "lockTimeInvalid": {
     "message": "Waktu kunci harus berupa angka antara 0 dan 10080"
   },
+  "logOut": {
+    "message": "Keluar"
+  },
   "loginErrorConnectButton": {
     "message": "Coba lagi"
   },
@@ -3670,6 +3704,9 @@
     "message": "Pastikan tidak ada yang melihat layar Anda",
     "description": "Warning to users to be care while creating and saving their new Secret Recovery Phrase"
   },
+  "manage": {
+    "message": "Kelola"
+  },
   "manageDefaultSettings": {
     "message": "Kelola pengaturan default"
   },
@@ -3727,6 +3764,14 @@
   },
   "memo": {
     "message": "memo"
+  },
+  "merklRewardsToastInProgress": {
+    "message": "Bonus mUSD sedang diproses",
+    "description": "Toast message shown when a Merkl reward claim transaction is being processed"
+  },
+  "merklRewardsToastSuccess": {
+    "message": "Bonus mUSD telah tiba!",
+    "description": "Toast message shown when a Merkl reward claim transaction is confirmed"
   },
   "message": {
     "message": "Pesan"
@@ -3877,6 +3922,10 @@
   },
   "multichainAddressViewAll": {
     "message": "Lihat semua"
+  },
+  "multichainProviderAccess": {
+    "message": "Berikan akses kepada penyedia Multichain ke $1",
+    "description": "The parameter is the name of the requesting origin"
   },
   "multichainQuoteCardRateExplanation": {
     "message": "Tarif terbaik yang kami temukan dari penyedia, termasuk biaya penyedia dan biaya MetaMask sebesar $1%."
@@ -4268,6 +4317,9 @@
   "noHardwareWalletOrSnapsSupport": {
     "message": "Snap, dan sebagian besar dompet perangkat keras, tidak akan berfungsi dengan versi browser saat ini."
   },
+  "noMMFeeSwapping": {
+    "message": "Tidak ada biaya MetaMask"
+  },
   "noNetworkFee": {
     "message": "Tidak ada biaya jaringan"
   },
@@ -4622,6 +4674,10 @@
   "onboardingSrpInputPlaceholder": {
     "message": "Tambahkan spasi di antara setiap kata dan pastikan tidak ada yang melihat."
   },
+  "oneKey": {
+    "message": "OneKey",
+    "description": "Hardware device name"
+  },
   "only": {
     "message": "hanya"
   },
@@ -4929,6 +4985,10 @@
     "message": "Izinkan $1 untuk menyimpan, memperbarui, dan memulihkan data secara aman dengan enkripsi. Snap lain tidak dapat mengakses informasi ini.",
     "description": "An extended description for the `snap_manageState` permission. $1 is the snap name."
   },
+  "permission_multichainProvider": {
+    "message": "Akses penyedia Multichain.",
+    "description": "The description for the `endowment:multichain-provider` permission"
+  },
   "permission_multichainProviderDescription": {
     "message": "Izinkan $1 untuk berkomunikasi dengan MetaMask secara langsung, agar dapat membaca data dari blockchain serta menyarankan pesan dan transaksi.",
     "description": "An extended description for the `endowment:multichain-provider` permission. $1 is the snap name."
@@ -5083,6 +5143,13 @@
   "perpsAutoClose": {
     "message": "Tutup otomatis"
   },
+  "perpsAvailable": {
+    "message": "tersedia",
+    "description": "is the available balance amount"
+  },
+  "perpsClose": {
+    "message": "Tutup"
+  },
   "perpsCloseAll": {
     "message": "Tutup semua"
   },
@@ -5092,11 +5159,20 @@
   "perpsContactSupport": {
     "message": "Hubungi dukungan"
   },
+  "perpsDateToday": {
+    "message": "Hari ini"
+  },
+  "perpsDateYesterday": {
+    "message": "Kemarin"
+  },
   "perpsDepositActivityTitle": {
     "message": "Perp yang Didanai"
   },
   "perpsDepositTitle": {
     "message": "Akun perp yang didanai"
+  },
+  "perpsDeposits": {
+    "message": "Deposit"
   },
   "perpsDetails": {
     "message": "Detail"
@@ -5119,6 +5195,9 @@
   "perpsExploreStocksAndCommodities": {
     "message": "Jelajahi saham dan komoditas"
   },
+  "perpsFees": {
+    "message": "Biaya"
+  },
   "perpsFilterAll": {
     "message": "Semua"
   },
@@ -5130,6 +5209,9 @@
   },
   "perpsFilterStocks": {
     "message": "Saham"
+  },
+  "perpsFunding": {
+    "message": "Pendanaan"
   },
   "perpsFundingPayments": {
     "message": "Pembayaran pendanaan"
@@ -5145,6 +5227,9 @@
   },
   "perpsLearnMore": {
     "message": "Selengkapnya"
+  },
+  "perpsLeverage": {
+    "message": "Leverage"
   },
   "perpsLimit": {
     "message": "Limit"
@@ -5170,6 +5255,9 @@
   },
   "perpsMarkets": {
     "message": "Pasar"
+  },
+  "perpsModify": {
+    "message": "Ubah"
   },
   "perpsMore": {
     "message": "Selengkapnya"
@@ -5228,11 +5316,32 @@
   "perpsStats": {
     "message": "Statistik"
   },
+  "perpsStatusCanceled": {
+    "message": "Dibatalkan"
+  },
+  "perpsStatusCompleted": {
+    "message": "Selesai"
+  },
+  "perpsStatusFilled": {
+    "message": "Terpenuhi"
+  },
+  "perpsStatusOpen": {
+    "message": "Buka"
+  },
+  "perpsStatusQueued": {
+    "message": "Antrean"
+  },
+  "perpsStatusRejected": {
+    "message": "Ditolak"
+  },
   "perpsTotalBalance": {
     "message": "Total Saldo"
   },
   "perpsTradePerps": {
     "message": "Perdagangkan perp"
+  },
+  "perpsTrades": {
+    "message": "Perdagangan"
   },
   "perpsUnrealizedPnl": {
     "message": "P&L Belum Terealisasi"
@@ -5511,6 +5620,10 @@
   },
   "pushPlatformNotificationsSwapCompletedTitle": {
     "message": "Swap selesai"
+  },
+  "qr": {
+    "message": "QR",
+    "description": "Hardware device name"
   },
   "queued": {
     "message": "Antrean"
@@ -8440,6 +8553,9 @@
   },
   "unapproved": {
     "message": "Tidak disetujui"
+  },
+  "unavailable": {
+    "message": "Tidak tersedia"
   },
   "unexpectedBehavior": {
     "message": "Perilaku ini tidak terduga dan harus dilaporkan sebagai bug, bahkan jika akun Anda dipulihkan."

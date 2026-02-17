@@ -530,6 +530,9 @@
   "alertMessageSignInWrongAccount": {
     "message": "यह साइट आपसे गलत अकाउंट का उपयोग करके साइन इन करने के लिए कह रही है।"
   },
+  "alertMessageSuggestedGasFeeHigh": {
+    "message": "यह साइट आवश्यक से अधिक नेटवर्क शुल्क सुझा रही है। कम भुगतान करने के लिए नेटवर्क शुल्क बदलें।"
+  },
   "alertMessageTokenTrustSignalMalicious": {
     "message": "इस टोकन को बुरी नीयत वाला के रूप में पहचाना गया है। इस टोकन के साथ इंटरैक्ट करने से फंड्स का नुकसान हो सकता है।"
   },
@@ -595,6 +598,9 @@
   },
   "alertReasonSignIn": {
     "message": "संदिग्ध साइन-इन अनुरोध"
+  },
+  "alertReasonSuggestedGasFeeHigh": {
+    "message": "उच्च साइट शुल्क"
   },
   "alertReasonTokenTrustSignalMalicious": {
     "message": "बुरी नियत वाला टोकन"
@@ -1610,6 +1616,10 @@
   "connectAnAccountHeader": {
     "message": "किसी अकाउंट को कनेक्ट करें"
   },
+  "connectHardwareDevice": {
+    "message": "$1 को कनेक्ट करें",
+    "description": "$1 is the hardware wallet device name"
+  },
   "connectManually": {
     "message": "वर्तमान साइट से मैन्युअल रूप से कनेक्ट करें"
   },
@@ -2063,6 +2073,9 @@
   "deepLink_theHomePage": {
     "message": "होम पेज"
   },
+  "deepLink_theNFTsPage": {
+    "message": "NFTs पेज"
+  },
   "deepLink_theNotificationsPage": {
     "message": "नोटिफिकेशंस पेज"
   },
@@ -2105,6 +2118,10 @@
   "defiReferralCheckboxLabel": {
     "message": "MetaMask को रेफ़रल कोड जोड़ने की अनुमति दें। यह स्थायी है। साइट अपने नियमों के अनुसार डिस्काउंट देती है। MetaMask को एक फीस मिलता है।",
     "description": "The text for the checkbox label in the DeFi referral confirmation screen"
+  },
+  "defiReferralTitle": {
+    "message": "MetaMask x $1",
+    "description": "The title of the DeFi referral confirmation screen. $1 is the name of the partner"
   },
   "defiTabErrorContent": {
     "message": "दोबारा आकर देखें।"
@@ -2988,6 +3005,10 @@
     "message": "web3 का उपयोग करने के लिए अपना वॉलेट तैयार करें",
     "description": "Subtitle text for the balance empty state component explaining the purpose of adding funds"
   },
+  "gmxReferralSubtitle": {
+    "message": "MetaMask रेफ़रल कोड के साथ ट्रेड पर 10% तक की बचत करें।",
+    "description": "The subtitle of the GMX referral confirmation screen"
+  },
   "goToSite": {
     "message": "साइट पर जाएं"
   },
@@ -3008,6 +3029,12 @@
   },
   "hardwareWalletConnected": {
     "message": "hardware wallet कनेक्ट किया गया"
+  },
+  "hardwareWalletErrorContinueButton": {
+    "message": "जारी रखें"
+  },
+  "hardwareWalletErrorUnknownErrorTitle": {
+    "message": "कुछ गलत हो गया"
   },
   "hardwareWalletLegacyDescription": {
     "message": "(लेगसी)",
@@ -3484,6 +3511,10 @@
   "leaveMetaMaskDesc": {
     "message": "आप MetaMask के बाहर किसी साइट पर जाने वाले हैं। जारी रखने से पहले URL को दोबारा जांचें।"
   },
+  "ledger": {
+    "message": "Ledger",
+    "description": "Hardware device name"
+  },
   "ledgerAccountRestriction": {
     "message": "नया अकाउंट जोड़ने से पहले आपको अपने पिछले अकाउंट का इस्तेमाल करना होगा।"
   },
@@ -3608,6 +3639,9 @@
   "lockTimeInvalid": {
     "message": "लॉक का समय 0 और 10080 के बीच की कोई संख्या होनी चाहिए"
   },
+  "logOut": {
+    "message": "लॉग आउट करें"
+  },
   "loginErrorConnectButton": {
     "message": "फिर से कोशिश करें"
   },
@@ -3670,6 +3704,9 @@
     "message": "पक्का करें कि इसे कोई भी नहीं देख रहा है",
     "description": "Warning to users to be care while creating and saving their new Secret Recovery Phrase"
   },
+  "manage": {
+    "message": "मैनेज करें"
+  },
   "manageDefaultSettings": {
     "message": "डिफॉल्ट सेटिंग्स मैनेज करें"
   },
@@ -3727,6 +3764,14 @@
   },
   "memo": {
     "message": "ज्ञापन"
+  },
+  "merklRewardsToastInProgress": {
+    "message": "आपका mUSD बोनस प्रोसेस हो रहा है",
+    "description": "Toast message shown when a Merkl reward claim transaction is being processed"
+  },
+  "merklRewardsToastSuccess": {
+    "message": "आपका mUSD बोनस यहाँ है!",
+    "description": "Toast message shown when a Merkl reward claim transaction is confirmed"
   },
   "message": {
     "message": "मैसेज"
@@ -3877,6 +3922,10 @@
   },
   "multichainAddressViewAll": {
     "message": "सभी दिखाएं"
+  },
+  "multichainProviderAccess": {
+    "message": "$1 को मल्टीचेन प्रोवाइडर एक्सेस दें",
+    "description": "The parameter is the name of the requesting origin"
   },
   "multichainQuoteCardRateExplanation": {
     "message": "प्रदाताओं से हमें जो सबसे अच्छा दर मिला, उसमें प्रदाता फीस और $1% MetaMask फीस शामिल है।"
@@ -4268,6 +4317,9 @@
   "noHardwareWalletOrSnapsSupport": {
     "message": "Snap और अधिकांश हार्डवेयर वॉलेट, आपके वर्तमान ब्राउज़र वर्जन के साथ काम नहीं करेंगे।"
   },
+  "noMMFeeSwapping": {
+    "message": "कोई MetaMask शुल्क नहीं"
+  },
   "noNetworkFee": {
     "message": "कोई नेटवर्क शुल्क नहीं"
   },
@@ -4622,6 +4674,10 @@
   "onboardingSrpInputPlaceholder": {
     "message": "प्रत्येक शब्द के बीच में एक स्पेस जोड़ें और सुनिश्चित करें कि कोई देख न रहा हो।"
   },
+  "oneKey": {
+    "message": "OneKey",
+    "description": "Hardware device name"
+  },
   "only": {
     "message": "केवल"
   },
@@ -4929,6 +4985,10 @@
     "message": "$1 को एन्क्रिप्शन के साथ सुरक्षित रूप से डेटा को स्टोर करने, अपडेट करने और फिर से पाने की अनुमति दें। अन्य Snaps इस जानकारी को एक्सेस नहीं कर सकते।",
     "description": "An extended description for the `snap_manageState` permission. $1 is the snap name."
   },
+  "permission_multichainProvider": {
+    "message": "मल्टीचेन प्रोवाइडर एक्सेस करें।",
+    "description": "The description for the `endowment:multichain-provider` permission"
+  },
   "permission_multichainProviderDescription": {
     "message": "$1 को MetaMask के साथ सीधे कम्यूनिकेट करने की अनुमति दें, ताकि वह ब्लॉकचेन से डेटा पढ़ सके और मैसेज और ट्रांसेक्शन का सुझाव दे सके।",
     "description": "An extended description for the `endowment:multichain-provider` permission. $1 is the snap name."
@@ -5083,6 +5143,13 @@
   "perpsAutoClose": {
     "message": "ऑटो क्लोज़"
   },
+  "perpsAvailable": {
+    "message": "उपलब्ध",
+    "description": "is the available balance amount"
+  },
+  "perpsClose": {
+    "message": "बंद करें"
+  },
   "perpsCloseAll": {
     "message": "सब बंद करें"
   },
@@ -5092,11 +5159,20 @@
   "perpsContactSupport": {
     "message": "सपोर्ट टीम से कॉन्टेक्ट करें"
   },
+  "perpsDateToday": {
+    "message": "आज"
+  },
+  "perpsDateYesterday": {
+    "message": "कल"
+  },
   "perpsDepositActivityTitle": {
     "message": "फंडेड पर्प्स"
   },
   "perpsDepositTitle": {
     "message": "फंडेड पर्प्स अकाउंट"
+  },
+  "perpsDeposits": {
+    "message": "डिपॉज़िट"
   },
   "perpsDetails": {
     "message": "विवरण"
@@ -5119,6 +5195,9 @@
   "perpsExploreStocksAndCommodities": {
     "message": "स्टॉक्स और कमोडिटीज़ एक्सप्लोर करें"
   },
+  "perpsFees": {
+    "message": "फीस"
+  },
   "perpsFilterAll": {
     "message": "सभी"
   },
@@ -5130,6 +5209,9 @@
   },
   "perpsFilterStocks": {
     "message": "स्टॉक्स"
+  },
+  "perpsFunding": {
+    "message": "फंडिंग"
   },
   "perpsFundingPayments": {
     "message": "फंडिंग पेमेंट्स"
@@ -5145,6 +5227,9 @@
   },
   "perpsLearnMore": {
     "message": "ज़्यादा जानें"
+  },
+  "perpsLeverage": {
+    "message": "लीवरेज"
   },
   "perpsLimit": {
     "message": "सीमित करें"
@@ -5170,6 +5255,9 @@
   },
   "perpsMarkets": {
     "message": "मार्केट"
+  },
+  "perpsModify": {
+    "message": "बदलाव करें"
   },
   "perpsMore": {
     "message": "अधिक"
@@ -5228,11 +5316,32 @@
   "perpsStats": {
     "message": "आँकड़े"
   },
+  "perpsStatusCanceled": {
+    "message": "कैंसिल किया गया"
+  },
+  "perpsStatusCompleted": {
+    "message": "पूरा किया गया"
+  },
+  "perpsStatusFilled": {
+    "message": "भरा गया"
+  },
+  "perpsStatusOpen": {
+    "message": "ओपन"
+  },
+  "perpsStatusQueued": {
+    "message": "कतारबद्ध"
+  },
+  "perpsStatusRejected": {
+    "message": "रिजेक्ट किया गया"
+  },
   "perpsTotalBalance": {
     "message": "कुल बैलेंस"
   },
   "perpsTradePerps": {
     "message": "पर्प्स ट्रेड करें"
+  },
+  "perpsTrades": {
+    "message": "ट्रेड्स"
   },
   "perpsUnrealizedPnl": {
     "message": "अनरियलाइज्ड P&L"
@@ -5511,6 +5620,10 @@
   },
   "pushPlatformNotificationsSwapCompletedTitle": {
     "message": "स्वैप पूरा हुआ"
+  },
+  "qr": {
+    "message": "QR",
+    "description": "Hardware device name"
   },
   "queued": {
     "message": "कतारबद्ध"
@@ -8440,6 +8553,9 @@
   },
   "unapproved": {
     "message": "रिजेक्ट"
+  },
+  "unavailable": {
+    "message": "अनुपलब्ध"
   },
   "unexpectedBehavior": {
     "message": "यह व्यवहार अप्रत्याशित है और इसे बग के रूप में रिपोर्ट किया जाना चाहिए, भले ही आपके एकाउंट्स रिस्टोर कर दिए गए हों।"
