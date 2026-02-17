@@ -549,12 +549,21 @@ function stripInlineComments(line: string): string {
   let inSingle = false;
   let inDouble = false;
   let inTemplate = false;
+  let escaped = false;
 
   for (let i = 0; i < line.length; i++) {
     const ch = line[i];
-    if (i > 0 && line[i - 1] === '\\') {
+
+    if (escaped) {
+      escaped = false;
       continue;
     }
+
+    if (ch === '\\' && (inSingle || inDouble || inTemplate)) {
+      escaped = true;
+      continue;
+    }
+
     if (ch === "'" && !inDouble && !inTemplate) {
       inSingle = !inSingle;
     } else if (ch === '"' && !inSingle && !inTemplate) {
@@ -664,7 +673,7 @@ function buildCommentBody(
     '## Feature Flag Registry Check',
     '',
     'This PR introduces feature flag references that are **not yet registered** in the',
-    '[feature flag registry](../blob/main/test/e2e/feature-flags/feature-flag-registry.ts).',
+    '[feature flag registry](https://github.com/MetaMask/metamask-extension/blob/main/test/e2e/feature-flags/feature-flag-registry.ts).',
     '',
     'Please add the missing flags with their production default values so that',
     'E2E tests run against accurate configurations.',
