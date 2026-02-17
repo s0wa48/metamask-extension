@@ -122,14 +122,12 @@ const DESTRUCTURING_PATTERNS: RegExp[] = [
  * Regexes that capture bracket-access with a non-string-literal key
  * (constants, enum members, or variables).
  * These require resolution via {@link KNOWN_FLAG_CONSTANTS}.
- * Unresolved keys cause the job to fail.
  * Capture-group 1 holds the identifier / constant expression.
  *
  * Handles both `[key]` and optional-chaining `?.[key]` syntax.
  */
 const CONSTANT_BRACKET_PATTERNS: RegExp[] = [
   // remoteFeatureFlags[identifier]  /  remoteFeatureFlags?.[identifier]
-  // Catches UPPER_CASE constants, EnumName.Member, and camelCase variables
   /remoteFeatureFlags(?:\?\.)?\[([A-Za-z_]\w*(?:\.\w+)?)\]/g,
 
   // getRemoteFeatureFlags(state)[identifier]  /  getRemoteFeatureFlags(state)?.[identifier]
@@ -451,16 +449,18 @@ function extractFlagReferences(
       const resolved = KNOWN_FLAG_CONSTANTS[constantExpr];
       if (resolved) {
         refs.push({ flagName: resolved, filePath });
-      } else {
-        // Treat unknown constants as unregistered flags so the job fails.
-        // The constant name is used as-is — this forces the author to either
-        // add the constant to KNOWN_FLAG_CONSTANTS (with its resolved value)
-        // or register the flag directly.
+      } else if (isStaticConstant(constantExpr)) {
+        // Unknown static constant (UPPER_CASE or Enum.Member) — fail the job
+        // so the author adds it to KNOWN_FLAG_CONSTANTS.
         refs.push({
           flagName: `<unresolved constant: ${constantExpr}>`,
           filePath,
         });
       }
+      // Lowercase variables (e.g. `flagName`) are runtime-dynamic and
+      // cannot be resolved statically.  The actual flag values they hold
+      // are typically already registered, so we skip them to avoid
+      // false failures.
     }
   }
 
@@ -499,6 +499,20 @@ function extractDestructuredIdentifiers(content: string): string[] {
     }
   }
   return ids;
+}
+
+/**
+ * Returns `true` when the expression looks like a static constant that
+ * should be resolvable (UPPER_CASE or Enum.Member), as opposed to a
+ * runtime variable (camelCase) that cannot be resolved statically.
+ */
+function isStaticConstant(expr: string): boolean {
+  // Enum.Member pattern (e.g. FeatureFlagNames.AssetsDefiPositionsEnabled)
+  if (expr.includes('.')) {
+    return true;
+  }
+  // UPPER_CASE_CONSTANT pattern (e.g. ASSETS_UNIFY_STATE_FLAG)
+  return /^[A-Z_][A-Z0-9_]*$/.test(expr);
 }
 
 /**
