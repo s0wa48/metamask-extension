@@ -322,14 +322,16 @@ async function main(): Promise<void> {
 
 /**
  * Computes the diff between the base branch and HEAD for the directories
- * we care about.
+ * we care about.  Only tries full-range diffs against the base branch so
+ * the entire PR is scanned.  Fails hard if no diff can be computed — a
+ * silent fallback to a single-commit diff could miss unregistered flags
+ * introduced in earlier commits.
  */
 function getDiff(baseBranch: string): string {
   const paths = SCAN_DIRECTORIES.join(' ');
   const candidates = [
     `git diff origin/${baseBranch}...HEAD -- ${paths}`,
     `git diff ${baseBranch}...HEAD -- ${paths}`,
-    `git diff HEAD~1...HEAD -- ${paths}`,
   ];
 
   for (const cmd of candidates) {
@@ -343,8 +345,13 @@ function getDiff(baseBranch: string): string {
     }
   }
 
-  console.warn('Could not compute git diff. Skipping check.');
-  return '';
+  console.error(
+    `Could not compute diff against base branch "${baseBranch}".`,
+  );
+  console.error(
+    'Ensure the base branch is fetched (e.g. git fetch origin <base> --depth=1).',
+  );
+  process.exit(1);
 }
 
 /**
