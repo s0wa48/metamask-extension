@@ -57,7 +57,23 @@ const SCANNABLE_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx']);
 const SCAN_DIRECTORIES = ['app/', 'ui/', 'shared/', 'test/'];
 
 /**
- * Regexes that capture a single flag name via property/bracket access.
+ * Regexes that require access to the original string literal content.
+ * These are run BEFORE string stripping so bracket access like
+ * `remoteFeatureFlags['flagName']` is still matchable.
+ * Each pattern MUST expose the flag name in capture-group 1.
+ */
+const BRACKET_STRING_PATTERNS: RegExp[] = [
+  // remoteFeatureFlags['flagName']  /  remoteFeatureFlags?.['flagName']
+  /remoteFeatureFlags(?:\?\.)?\[['"](\w+)['"]\]/g,
+
+  // getRemoteFeatureFlags(state)['flagName']  /  getRemoteFeatureFlags(state)?.['flagName']
+  /getRemoteFeatureFlags\([^)]*\)(?:\?\.)?\[['"](\w+)['"]\]/g,
+];
+
+/**
+ * Regexes that capture a flag name via property (dot) access.
+ * These are run AFTER string stripping to avoid false positives from
+ * flag names inside quoted text or inline comments.
  * Each pattern MUST expose the flag name in capture-group 1.
  */
 const FLAG_ACCESS_PATTERNS: RegExp[] = [
@@ -68,9 +84,6 @@ const FLAG_ACCESS_PATTERNS: RegExp[] = [
   //               state.RemoteFeatureFlagController?.remoteFeatureFlags?.flagName
   /remoteFeatureFlags\??\.(\w+)/g,
 
-  // remoteFeatureFlags['flagName']  /  remoteFeatureFlags?.['flagName']
-  /remoteFeatureFlags(?:\?\.)?\[['"](\w+)['"]\]/g,
-
   // state.metamask.remoteFeatureFlags.flagName
   /state\.metamask\.remoteFeatureFlags\??\.(\w+)/g,
 
@@ -79,9 +92,6 @@ const FLAG_ACCESS_PATTERNS: RegExp[] = [
 
   // getRemoteFeatureFlags(state).flagName  /  getRemoteFeatureFlags(state)?.flagName
   /getRemoteFeatureFlags\([^)]*\)\??\.(\w+)/g,
-
-  // getRemoteFeatureFlags(state)['flagName']  /  getRemoteFeatureFlags(state)?.['flagName']
-  /getRemoteFeatureFlags\([^)]*\)(?:\?\.)?\[['"](\w+)['"]\]/g,
 ];
 
 /**
@@ -216,7 +226,8 @@ async function main(): Promise<void> {
   }
 
   const fileChanges = parseDiff(diff);
-  console.log(`Found changes in ${fileChanges.size} file(s)\n`);
+  const fileCount = [...fileChanges.values()].filter((c) => c.length > 0).length;
+  console.log(`Found changes in ${fileCount} file(s)\n`);
 
   // Informational: log if the registry itself was touched
   logRegistryChanges(baseBranch);
@@ -224,7 +235,7 @@ async function main(): Promise<void> {
   // --- Collect flag references from added lines ---
   const allReferences: FlagReference[] = [];
 
-  for (const [filePath, addedLines] of fileChanges) {
+  for (const [filePath, chunks] of fileChanges) {
     if (filePath.startsWith(REGISTRY_DIR)) {
       continue;
     }
@@ -235,16 +246,20 @@ async function main(): Promise<void> {
       continue;
     }
 
-    // Per-line scan
-    for (const line of addedLines) {
-      allReferences.push(...extractFlagReferences(line, filePath));
-    }
+    for (const chunk of chunks) {
+      // Per-line scan
+      for (const line of chunk) {
+        allReferences.push(...extractFlagReferences(line, filePath));
+      }
 
-    // Second pass: scan joined adjacent line pairs to catch multiline patterns
-    // e.g. remoteFeatureFlags\n  .myFlag split across two lines
-    for (let i = 0; i < addedLines.length - 1; i++) {
-      const joined = `${addedLines[i].trimEnd()} ${addedLines[i + 1].trimStart()}`;
-      allReferences.push(...extractFlagReferences(joined, filePath));
+      // Multiline pass: join truly adjacent line pairs within each chunk
+      // to catch patterns split across two lines like:
+      //   remoteFeatureFlags
+      //     .myFlag
+      for (let i = 0; i < chunk.length - 1; i++) {
+        const joined = `${chunk[i].trimEnd()} ${chunk[i + 1].trimStart()}`;
+        allReferences.push(...extractFlagReferences(joined, filePath));
+      }
     }
   }
 
@@ -335,12 +350,16 @@ function getDiff(baseBranch: string): string {
 }
 
 /**
- * Parses a unified diff into a map of `filePath -> addedLines[]`.
- * Only lines starting with `+` (excluding the header) are kept.
+ * Parses a unified diff into a map of `filePath -> chunks`.
+ * Each chunk is an array of truly adjacent added lines (consecutive `+`
+ * lines in the diff with no context or removed lines between them).
+ * This lets the multiline join only combine lines that are actually
+ * next to each other in the file.
  */
-function parseDiff(diff: string): Map<string, string[]> {
-  const result = new Map<string, string[]>();
+function parseDiff(diff: string): Map<string, string[][]> {
+  const result = new Map<string, string[][]>();
   let currentFile = '';
+  let lastWasAdded = false;
 
   for (const line of diff.split('\n')) {
     if (line.startsWith('+++ b/')) {
@@ -348,12 +367,20 @@ function parseDiff(diff: string): Map<string, string[]> {
       if (!result.has(currentFile)) {
         result.set(currentFile, []);
       }
+      lastWasAdded = false;
     } else if (
       line.startsWith('+') &&
       !line.startsWith('+++') &&
       currentFile
     ) {
-      result.get(currentFile)?.push(line.slice(1));
+      const chunks = result.get(currentFile)!;
+      if (!lastWasAdded || chunks.length === 0) {
+        chunks.push([]);
+      }
+      chunks[chunks.length - 1].push(line.slice(1));
+      lastWasAdded = true;
+    } else {
+      lastWasAdded = false;
     }
   }
 
@@ -384,29 +411,42 @@ function extractFlagReferences(
     return refs;
   }
 
-  // Run bracket string-literal patterns on the ORIGINAL line first,
-  // because stripStringLiterals would erase the flag name inside quotes
-  // (e.g. remoteFeatureFlags['flagName'] -> remoteFeatureFlags[''])
-  for (const pattern of FLAG_ACCESS_PATTERNS) {
+  // 1. Strip inline comments so trailing remarks like
+  //    "code(); // remoteFeatureFlags.old" don't produce false positives.
+  const commentStripped = stripInlineComments(line);
+
+  // 2. Run bracket string-literal patterns on the comment-stripped line
+  //    BEFORE stripping string literals (they need the quoted flag name).
+  for (const pattern of BRACKET_STRING_PATTERNS) {
     pattern.lastIndex = 0;
     let match: RegExpExecArray | null;
-    while ((match = pattern.exec(line)) !== null) {
+    while ((match = pattern.exec(commentStripped)) !== null) {
       if (isLikelyFlagName(match[1])) {
         refs.push({ flagName: match[1], filePath });
       }
     }
   }
 
-  // Now strip string literal contents so remaining patterns don't match
-  // flag names that appear inside quoted text (e.g. log messages).
-  // eslint-disable-next-line no-param-reassign
-  line = stripStringLiterals(line);
+  // 3. Strip string literal contents so remaining patterns don't match
+  //    flag names inside quoted text (e.g. log messages, error strings).
+  const sanitized = stripStringLiterals(commentStripped);
 
-  // Bracket access with constants (resolve via KNOWN_FLAG_CONSTANTS)
+  // 4. Dot-access patterns (run on fully sanitized line)
+  for (const pattern of FLAG_ACCESS_PATTERNS) {
+    pattern.lastIndex = 0;
+    let match: RegExpExecArray | null;
+    while ((match = pattern.exec(sanitized)) !== null) {
+      if (isLikelyFlagName(match[1])) {
+        refs.push({ flagName: match[1], filePath });
+      }
+    }
+  }
+
+  // 5. Bracket access with constants (run on fully sanitized line)
   for (const pattern of CONSTANT_BRACKET_PATTERNS) {
     pattern.lastIndex = 0;
     let match: RegExpExecArray | null;
-    while ((match = pattern.exec(line)) !== null) {
+    while ((match = pattern.exec(sanitized)) !== null) {
       const constantExpr = match[1];
       const resolved = KNOWN_FLAG_CONSTANTS[constantExpr];
       if (resolved) {
@@ -424,11 +464,11 @@ function extractFlagReferences(
     }
   }
 
-  // Destructuring patterns
+  // 6. Destructuring patterns (run on fully sanitized line)
   for (const pattern of DESTRUCTURING_PATTERNS) {
     pattern.lastIndex = 0;
     let match: RegExpExecArray | null;
-    while ((match = pattern.exec(line)) !== null) {
+    while ((match = pattern.exec(sanitized)) !== null) {
       for (const id of extractDestructuredIdentifiers(match[1])) {
         if (isLikelyFlagName(id)) {
           refs.push({ flagName: id, filePath });
@@ -476,6 +516,41 @@ function isLikelyFlagName(name: string): boolean {
     return false;
   }
   return true;
+}
+
+/**
+ * Strips trailing inline comments from a line of code.
+ * Finds `//` that is not inside a string literal and removes everything
+ * after it.  This prevents patterns in comments like
+ * `code(); // remoteFeatureFlags.oldFlag` from being detected.
+ */
+function stripInlineComments(line: string): string {
+  let inSingle = false;
+  let inDouble = false;
+  let inTemplate = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (i > 0 && line[i - 1] === '\\') {
+      continue;
+    }
+    if (ch === "'" && !inDouble && !inTemplate) {
+      inSingle = !inSingle;
+    } else if (ch === '"' && !inSingle && !inTemplate) {
+      inDouble = !inDouble;
+    } else if (ch === '`' && !inSingle && !inDouble) {
+      inTemplate = !inTemplate;
+    } else if (
+      ch === '/' &&
+      line[i + 1] === '/' &&
+      !inSingle &&
+      !inDouble &&
+      !inTemplate
+    ) {
+      return line.slice(0, i);
+    }
+  }
+  return line;
 }
 
 /**
